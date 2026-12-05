@@ -3,7 +3,6 @@
   --muted: #687372;
   --line: #e4e8e3;
   width: 100%;
-  max-width: 680px;
   overflow: hidden;
   color: var(--ink);
   background: #fffefa;

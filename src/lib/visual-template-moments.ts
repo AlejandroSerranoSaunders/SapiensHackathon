@@ -42,6 +42,27 @@ export type MapTemplateData = {
   followUpOutcome: string;
 };
 
+export type GeneratedVisualPoint = {
+  id: string;
+  label: string;
+  detail: string;
+  at: number;
+  evidence: string;
+};
+
+export type VisualInteractionTarget = GeneratedVisualPoint;
+
+export type GeneratedVisualMoment = VisualMomentBase & {
+  templateId: "generated-visual";
+  data: {
+    type: "timeline" | "concept-map" | "comparison";
+    summary: string;
+    points: GeneratedVisualPoint[];
+    provenance: "episode-grounded" | "AI-generated";
+    parentId?: string;
+  };
+};
+
 type VisualMomentBase = {
   id: string;
   title: string;
@@ -51,11 +72,12 @@ type VisualMomentBase = {
 
 export type BiographyVisualMoment = VisualMomentBase & { templateId: "biography"; data: BiographyTemplateData };
 export type RegionalMapVisualMoment = VisualMomentBase & { templateId: "regional-map"; data: MapTemplateData };
-export type VisualMoment = BiographyVisualMoment | RegionalMapVisualMoment;
+export type VisualMoment = BiographyVisualMoment | RegionalMapVisualMoment | GeneratedVisualMoment;
 
 function cueContaining(cues: Cue[], phrase: string): Cue | undefined {
-  const normalized = phrase.toLocaleLowerCase();
-  return cues.find((cue) => cue.text.toLocaleLowerCase().includes(normalized));
+  const normalize = (text: string) => text.replace(/\s+/g, " ").trim().toLocaleLowerCase();
+  const normalized = normalize(phrase);
+  return cues.find((cue) => normalize(cue.text).includes(normalized));
 }
 
 /**
@@ -63,7 +85,7 @@ function cueContaining(cues: Cue[], phrase: string): Cue | undefined {
  * Their timing and displayed claims are anchored to the included VTT cues.
  */
 export function buildSanFranciscoTemplateMoments(cues: Cue[]): VisualMoment[] {
-  const transcript = cues.map((cue) => cue.text).join(" ").toLocaleLowerCase();
+  const transcript = cues.map((cue) => cue.text).join(" ").replace(/\s+/g, " ").toLocaleLowerCase();
   if (!transcript.includes("greater san francisco movement") || !transcript.includes("abe roof")) return [];
 
   const abeIntro = cueContaining(cues, "puppet master, Abe");

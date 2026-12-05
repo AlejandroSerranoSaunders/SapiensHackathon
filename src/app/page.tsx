@@ -9,6 +9,7 @@ import {
   parseVttText,
 } from "@/lib/episode-files";
 import type { Cue, EpisodeMetadata } from "@/lib/episode-files";
+import type { GeneratedVisualMoment, VisualInteractionTarget, VisualMoment } from "@/lib/visual-template-moments";
 import { buildSanFranciscoTemplateMoments, getActiveVisualMoment } from "@/lib/visual-template-moments";
 import { VisualTemplateRenderer } from "@/components/visual-template-renderer";
 
@@ -27,13 +28,25 @@ export default function Home() {
   const [speed, setSpeed] = useState(1);
   const [view, setView] = useState<"setup" | "player">("setup");
   const [tab, setTab] = useState<"transcript" | "explore">("transcript");
+  const [aiMoments, setAiMoments] = useState<GeneratedVisualMoment[]>([]);
+  const [visualStatus, setVisualStatus] = useState("");
+  const [visualLoading, setVisualLoading] = useState(false);
+  const [selectedTarget, setSelectedTarget] = useState<VisualInteractionTarget | null>(null);
+  const [explorationPath, setExplorationPath] = useState<GeneratedVisualMoment[]>([]);
+  const [explorationPrompt, setExplorationPrompt] = useState("");
+  const [explorationLoading, setExplorationLoading] = useState(false);
+  const [explorationError, setExplorationError] = useState("");
+  const [episodeReturnTime, setEpisodeReturnTime] = useState<number | null>(null);
   const audioRef = useRef<HTMLAudioElement>(null);
+  const requestVersion = useRef(0);
   const currentCueIndex = useMemo(
     () => cues.findIndex((cue) => time >= cue.start && time < cue.end),
     [cues, time],
   );
-  const visualMoments = useMemo(() => buildSanFranciscoTemplateMoments(cues), [cues]);
-  const activeVisual = useMemo(() => getActiveVisualMoment(visualMoments, time), [visualMoments, time]);
+  const authoredVisualMoments = useMemo(() => buildSanFranciscoTemplateMoments(cues), [cues]);
+  const visualMoments = useMemo(() => [...authoredVisualMoments, ...aiMoments].sort((a, b) => a.start - b.start), [authoredVisualMoments, aiMoments]);
+  const episodeVisual = useMemo(() => getActiveVisualMoment(visualMoments, time), [visualMoments, time]);
+  const activeVisual: VisualMoment | null = explorationPath.at(-1) ?? episodeVisual;
   const title = metadata?.title || (audio ? fileBaseName(audio.file.name) : "Your episode");
 
   useEffect(() => {
@@ -57,6 +70,7 @@ export default function Home() {
       return;
     }
     setError("");
+    requestVersion.current += 1;
     audioRef.current?.pause();
     setTime(0);
     setDuration(0);
@@ -67,10 +81,15 @@ export default function Home() {
       setMetadataFile(null);
       setMetadata(null);
     }
+    setAiMoments([]);
+    setVisualStatus("");
+    setExplorationPath([]);
+    setSelectedTarget(null);
     setAudio({ file, url: URL.createObjectURL(file) });
   };
 
   const clearAudio = () => {
+    requestVersion.current += 1;
     audioRef.current?.pause();
     setAudio((previous) => {
       if (previous) URL.revokeObjectURL(previous.url);
@@ -83,6 +102,10 @@ export default function Home() {
     setTime(0);
     setDuration(0);
     setPlaying(false);
+    setAiMoments([]);
+    setVisualStatus("");
+    setExplorationPath([]);
+    setSelectedTarget(null);
     setView("setup");
   };
 
@@ -96,8 +119,11 @@ export default function Home() {
     setError("");
     try {
       const parsed = parseVttText(await file.text());
+      requestVersion.current += 1;
       setCues(parsed);
       setTranscriptFile(file);
+      setAiMoments([]);
+      setVisualStatus("");
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "This WebVTT transcript could not be read.");
     }
@@ -115,6 +141,76 @@ export default function Home() {
     }
   };
 
+  const prepareVisuals = async () => {
+    if (!cues.length) return;
+    const version = ++requestVersion.current;
+    setVisualLoading(true);
+    setVisualStatus("Preparing a sequence of visuals from the transcript…");
+    try {
+      const response = await fetch("/api/visuals/prepare", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ title, cues }),
+      });
+      const result = await response.json() as { moments?: GeneratedVisualMoment[]; error?: string };
+      if (!response.ok) throw new Error(result.error || "Visual preparation failed. Try again.");
+      if (version !== requestVersion.current) return;
+      setAiMoments(result.moments ?? []);
+      setVisualStatus(`${result.moments?.length ?? 0} visual moments prepared from the transcript.`);
+    } catch (cause) {
+      if (version !== requestVersion.current) return;
+      setVisualStatus(cause instanceof Error ? cause.message : "Visual preparation failed. Try again.");
+    } finally {
+      if (version === requestVersion.current) setVisualLoading(false);
+    }
+  };
+
+  const selectVisualTarget = (target: VisualInteractionTarget) => {
+    audioRef.current?.pause();
+    setEpisodeReturnTime(audioRef.current?.currentTime ?? time);
+    setSelectedTarget(target);
+    setExplorationPrompt(`Explore ${target.label} in more detail.`);
+    setExplorationError("");
+    setTab("explore");
+  };
+
+  const createExploration = async () => {
+    if (!activeVisual || !selectedTarget || !cues.length) return;
+    const prompt = explorationPrompt.trim();
+    if (!prompt) {
+      setExplorationError("Describe what you want the next visual to show.");
+      return;
+    }
+    setExplorationLoading(true);
+    setExplorationError("");
+    try {
+      const response = await fetch("/api/visuals/explore", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ title, cues, currentMoment: activeVisual, target: selectedTarget, prompt }),
+      });
+      const result = await response.json() as { moment?: GeneratedVisualMoment; error?: string };
+      if (!response.ok || !result.moment) throw new Error(result.error || "Exploration generation failed. Try again.");
+      setExplorationPath((path) => [...path, result.moment as GeneratedVisualMoment]);
+      setSelectedTarget(null);
+      setExplorationPrompt("");
+    } catch (cause) {
+      setExplorationError(cause instanceof Error ? cause.message : "Exploration generation failed. Try again.");
+    } finally {
+      setExplorationLoading(false);
+    }
+  };
+
+  const returnToEpisode = () => {
+    const resumeAt = episodeReturnTime ?? time;
+    setExplorationPath([]);
+    setSelectedTarget(null);
+    setExplorationError("");
+    seek(resumeAt);
+    setEpisodeReturnTime(null);
+    void audioRef.current?.play().catch(() => setError("The browser could not resume this MP3."));
+  };
+
   const openEpisode = () => {
     if (!audio) {
       setError("Add an MP3 file before opening your episode.");
@@ -122,6 +218,8 @@ export default function Home() {
     }
     setError("");
     setView("player");
+    setTab("transcript");
+    if (cues.length && !aiMoments.length && !visualLoading) void prepareVisuals();
   };
 
   const seek = (next: number) => {
@@ -180,7 +278,7 @@ export default function Home() {
               </div>
               {error && <p className="error-message" role="alert">{error}</p>}
               <button className="primary-button setup-submit" type="button" onClick={openEpisode} disabled={!audio}>Open listening room <span aria-hidden="true">↗</span></button>
-              <p className="privacy-note"><span aria-hidden="true">◉</span> Your files are read locally and never uploaded.</p>
+              <p className="privacy-note"><span aria-hidden="true">◉</span> Audio stays in your browser. A transcript is sent for AI visual generation when available.</p>
             </section>
             <aside className="setup-side">
               <div className="setup-note-number">01 <span>·</span> Listen first</div>
@@ -198,13 +296,29 @@ export default function Home() {
           <div className="player-header"><button className="back-link" type="button" onClick={editEpisode}>← <span>Edit episode</span></button><div className="episode-heading"><span className="eyebrow">Now listening</span><h1>{title}</h1>{metadata?.creator && <p>{metadata.creator}</p>}{metadata?.language && <span className="language-tag">{metadata.language}</span>}</div><div className="player-header-spacer" /></div>
           <div className="player-layout">
             <section className="canvas-panel" aria-label="Visual listening canvas">
-              <div className="canvas-topline"><span className="canvas-kicker"><span className="live-dot" /> {activeVisual ? `${activeVisual.templateId === "biography" ? "BIOGRAPHY" : "REGIONAL MAP"} TEMPLATE` : "Listening canvas"}</span><span className="canvas-index">AUDIO · {formatTime(time)}</span></div>
-              {activeVisual ? <VisualTemplateRenderer moment={activeVisual} currentTime={time} onSeek={seek} /> : <div className="canvas-placeholder"><div className="placeholder-symbol" aria-hidden="true"><span /><span /><span /></div><span className="eyebrow">A little space to think</span><h2>{visualMoments.length ? <>No template at<br /><em>this passage yet.</em></> : <>Listen for what<br /><em>comes into focus.</em></>}</h2><p>{visualMoments.length ? "The included templates are tied to the biography and annexation passages in the San Francisco episode." : "Visual templates will appear here when a prepared visual moment matches the current transcript passage."}</p><span className="canvas-hairline" /></div>}
+              <div className="canvas-topline"><span className="canvas-kicker"><span className="live-dot" /> {activeVisual ? activeVisual.templateId === "biography" ? "BIOGRAPHY" : activeVisual.templateId === "regional-map" ? "REGIONAL MAP" : `${activeVisual.data.type.toLocaleUpperCase()} · ${activeVisual.data.parentId ? "EXPLORATION" : "AI VISUAL"}` : "Listening canvas"}</span><span className="canvas-index">AUDIO · {formatTime(time)}{explorationPath.length > 0 && <button className="return-episode-button" type="button" onClick={returnToEpisode}>← Return to episode</button>}</span></div>
+              {activeVisual ? <div className="canvas-visual-scroll"><VisualTemplateRenderer moment={activeVisual} currentTime={time} onSelectTarget={selectVisualTarget} /></div> : <div className="canvas-placeholder"><div className="placeholder-symbol" aria-hidden="true"><span /><span /><span /></div><span className="eyebrow">{visualLoading ? "Preparing visuals" : "A little space to think"}</span><h2>{visualLoading ? <>Finding the<br /><em>visual moments.</em></> : visualMoments.length ? <>No visual at<br /><em>this passage yet.</em></> : <>Listen for what<br /><em>comes into focus.</em></>}</h2><p>{visualLoading ? "You can listen while the transcript is organized into a visual sequence." : visualStatus || (cues.length ? "AI visuals will follow the episode once preparation is complete." : "Add a timestamped transcript to prepare synchronized visual moments.")}</p><span className="canvas-hairline" /></div>}
               <div className="canvas-caption"><span>{activeVisual ? activeVisual.title.toLocaleUpperCase() : "THE EPISODE, IN ITS OWN TIME"}</span><span>{audio ? fileBaseName(audio.file.name) : ""}</span></div>
             </section>
             <aside className="side-panel">
               <div className="panel-tabs" role="tablist" aria-label="Episode tools"><button type="button" role="tab" aria-selected={tab === "transcript"} className={tab === "transcript" ? "active" : ""} onClick={() => setTab("transcript")}>Transcript <span>{cues.length || "—"}</span></button><button type="button" role="tab" aria-selected={tab === "explore"} className={tab === "explore" ? "active" : ""} onClick={() => setTab("explore")}>Explore <span>↗</span></button></div>
-              {tab === "transcript" ? <div className="transcript-list" role="tabpanel" aria-label="Transcript passages">{cues.length ? cues.map((cue, index) => <button id={`cue-${index}`} key={`${cue.start}-${index}`} type="button" aria-current={index === currentCueIndex ? "true" : undefined} className={`cue-row ${index === currentCueIndex ? "current" : ""}`} onClick={() => seek(cue.start)}><span className="cue-time">{formatTime(cue.start)}</span><span className="cue-text">{cue.text}</span></button>) : <div className="empty-state"><span className="empty-state-mark">T</span><h3>No transcript yet</h3><p>Add a WebVTT file when you want timed passages alongside your episode.</p><button className="secondary-button" type="button" onClick={editEpisode}>Add a transcript</button></div>}</div> : <div className="exploration-placeholder" role="tabpanel"><div className="explore-glyph" aria-hidden="true">✳</div><span className="eyebrow">Explore a moment</span><h3>{activeVisual ? "The template is ready." : "Follow a thought further."}</h3><p>{activeVisual ? "This visual is rendered from transcript-linked template data. Prompt-generated branches will be available when the visual engine is connected." : "When a visual moment is active, its ideas can be explored further once the visual engine is connected."}</p><textarea className="prompt-box" disabled aria-label="Exploration prompt" placeholder={activeVisual ? "Prompt exploration is not connected yet" : "No visual moment is active"} /><span className="prompt-explanation">The template renderer is active; prompt generation is not connected.</span></div>}
+              {tab === "transcript" ? <div className="transcript-list" role="tabpanel" aria-label="Transcript passages">{cues.length ? cues.map((cue, index) => <button id={`cue-${index}`} key={`${cue.start}-${index}`} type="button" aria-current={index === currentCueIndex ? "true" : undefined} className={`cue-row ${index === currentCueIndex ? "current" : ""}`} onClick={() => seek(cue.start)}><span className="cue-time">{formatTime(cue.start)}</span><span className="cue-text">{cue.text}</span></button>) : <div className="empty-state"><span className="empty-state-mark">T</span><h3>No transcript yet</h3><p>Add a WebVTT file when you want timed passages alongside your episode.</p><button className="secondary-button" type="button" onClick={editEpisode}>Add a transcript</button></div>}</div> : <div className="exploration-placeholder" role="tabpanel" aria-label="Visual exploration">
+                {selectedTarget ? <>
+                  <div className="explore-glyph" aria-hidden="true">✳</div><span className="eyebrow">Selected visual element · {formatTime(selectedTarget.at)}</span><h3>{selectedTarget.label}</h3><p>{selectedTarget.detail}</p>
+                  {selectedTarget.evidence && <blockquote className="target-evidence">“{selectedTarget.evidence}”<cite>Episode transcript</cite></blockquote>}
+                  <label className="explore-prompt-label" htmlFor="explore-prompt">What should the next visual show?</label>
+                  <textarea id="explore-prompt" className="explore-prompt-input" value={explorationPrompt} onChange={(event) => setExplorationPrompt(event.target.value)} maxLength={1200} />
+                  {explorationError && <p className="error-message" role="alert">{explorationError}</p>}
+                  <div className="explore-actions"><button className="secondary-button" type="button" onClick={() => { setSelectedTarget(null); setExplorationError(""); setTab("transcript"); }}>Back</button><button className="primary-button" type="button" disabled={explorationLoading || !explorationPrompt.trim() || !cues.length} onClick={() => void createExploration()}>{explorationLoading ? "Creating visual…" : "Explore this idea"}</button></div>
+                  {!cues.length && <span className="prompt-explanation">Add a timed transcript to provide context for AI exploration.</span>}
+                </> : explorationPath.length > 0 ? <>
+                  <div className="explore-glyph" aria-hidden="true">↗</div><span className="eyebrow">Connected exploration</span><h3>{activeVisual?.title}</h3><p>{activeVisual?.templateId === "generated-visual" ? activeVisual.data.summary : "Explore a connected idea from this visual."}</p><p className="prompt-explanation">The episode is paused at {formatTime(episodeReturnTime ?? time)}. Select another element to continue branching.</p><button className="primary-button return-episode-action" type="button" onClick={returnToEpisode}>← Return to episode and resume</button>
+                </> : <>
+                  <div className="explore-glyph" aria-hidden="true">✳</div><span className="eyebrow">Explore a moment</span><h3>{activeVisual ? "Choose an idea to explore." : "Follow a thought further."}</h3><p>{activeVisual ? "Select a point on the visual to see its details. The episode pauses when you select it; choose Explore to make a connected visual." : visualStatus || (cues.length ? "AI visuals are being prepared from your transcript." : "A timestamped transcript is needed to prepare and explore visuals.")}</p>
+                  {visualLoading && <p className="visual-loading-note">Preparing the episode sequence…</p>}
+                  {visualStatus && !visualLoading && <p className="visual-status-note" role="status">{visualStatus}</p>}
+                </>}
+              </div>}
             </aside>
           </div>
           <div className="player-dock"><div className="dock-episode"><span className="dock-art" aria-hidden="true">◖</span><span><strong>{title}</strong><small>{audio ? fileBaseName(audio.file.name) : "Local audio"}</small></span></div><div className="transport"><button type="button" className="skip-button" aria-label="Back 15 seconds" onClick={() => seek(time - 15)}>↶<small>15</small></button><button type="button" className="play-button" aria-label={playing ? "Pause" : "Play"} onClick={togglePlayback}>{playing ? "Ⅱ" : "▶"}</button><button type="button" className="skip-button" aria-label="Forward 15 seconds" onClick={() => seek(time + 15)}>↷<small>15</small></button></div><div className="timeline-wrap"><div className="timeline-labels"><span>{formatTime(time)}</span><span>{formatTime(duration)}</span></div><input className="timeline" aria-label="Seek audio" type="range" min={0} max={duration || 1} step={0.1} value={Math.min(time, duration || 0)} onChange={(event) => seek(Number(event.target.value))} style={{ "--progress": `${duration ? (time / duration) * 100 : 0}%` } as CSSProperties} /></div><div className="dock-options"><label className="speed-control"><span className="sr-only">Playback speed</span><select value={speed} onChange={(event) => { const next = Number(event.target.value); setSpeed(next); if (audioRef.current) audioRef.current.playbackRate = next; }}>{[0.75, 1, 1.25, 1.5, 1.75, 2].map((value) => <option key={value} value={value}>{value}×</option>)}</select></label>{chapters.length > 0 && <label className="chapter-select"><span className="sr-only">Jump to chapter</span><select defaultValue="" onChange={(event) => { if (event.target.value !== "") seek(Number(event.target.value)); }}><option value="">Chapters</option>{chapters.map((chapter, index) => <option key={index} value={chapter.start}>{chapter.title}</option>)}</select></label>}</div><audio ref={audioRef} src={audio?.url} aria-label="Episode audio" onTimeUpdate={onAudioChange} onDurationChange={onAudioChange} onError={() => setError("This MP3 could not be opened by the browser.")} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)} preload="metadata" />

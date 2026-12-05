@@ -1,13 +1,13 @@
 "use client";
 
 import { useId, useState, type KeyboardEvent } from "react";
-import type { RegionalMapVisualMoment } from "@/lib/visual-template-moments";
+import type { RegionalMapVisualMoment, VisualInteractionTarget } from "@/lib/visual-template-moments";
 import styles from "./regional-map-template.module.css";
 
 type Props = {
   moment: RegionalMapVisualMoment;
   currentTime: number;
-  onSeek: (seconds: number) => void;
+  onSelectTarget: (target: VisualInteractionTarget) => void;
 };
 
 function polygonPath(points: { x: number; y: number }[]): string | null {
@@ -15,22 +15,22 @@ function polygonPath(points: { x: number; y: number }[]): string | null {
   return `${points.map(({ x, y }, index) => `${index === 0 ? "M" : "L"} ${x} ${y}`).join(" ")} Z`;
 }
 
-export default function RegionalMapTemplate({ moment, currentTime, onSeek }: Props) {
+export default function RegionalMapTemplate({ moment, currentTime, onSelectTarget }: Props) {
   const titleId = useId();
   const [selected, setSelected] = useState<string>("");
   const { data } = moment;
   const visibleRegions = data.regions.filter((region) => region.at <= currentTime);
   const visibleCities = data.cities.filter((city) => city.at <= currentTime);
 
-  const activate = (id: string, at: number) => {
+  const activate = (id: string, label: string, detail: string, evidence: string, at: number) => {
     setSelected(id);
-    onSeek(at);
+    onSelectTarget({ id, label, detail, evidence, at });
   };
 
-  const handleKey = (event: KeyboardEvent<SVGElement>, id: string, at: number) => {
+  const handleKey = (event: KeyboardEvent<SVGElement>, id: string, label: string, detail: string, evidence: string, at: number) => {
     if (event.key === "Enter" || event.key === " ") {
       event.preventDefault();
-      activate(id, at);
+      activate(id, label, detail, evidence, at);
     }
   };
 
@@ -60,10 +60,10 @@ export default function RegionalMapTemplate({ moment, currentTime, onSeek }: Pro
                   className={`${styles.region} ${selected === region.id ? styles.selected : ""}`}
                   role="button"
                   tabIndex={0}
-                  aria-label={`${region.name}. ${region.detail}. Select to seek to this point in the episode.`}
+                  aria-label={`${region.name}. ${region.detail}. Select to inspect and explore this point.`}
                   aria-pressed={selected === region.id}
-                  onClick={() => activate(region.id, region.at)}
-                  onKeyDown={(event) => handleKey(event, region.id, region.at)}
+                  onClick={() => activate(region.id, region.name, region.detail, region.evidence, region.at)}
+                  onKeyDown={(event) => handleKey(event, region.id, region.name, region.detail, region.evidence, region.at)}
                 />
                 <text className={styles.regionLabel} x={x} y={y} aria-hidden="true">
                   {region.name}
@@ -79,10 +79,10 @@ export default function RegionalMapTemplate({ moment, currentTime, onSeek }: Pro
                 className={styles.city}
                 role="button"
                 tabIndex={0}
-                aria-label={`${city.name}. Select to seek to this point in the episode.`}
+                aria-label={`${city.name}. Select to inspect and explore this point.`}
                 aria-pressed={selected === city.name}
-                onClick={() => activate(city.name, city.at)}
-                onKeyDown={(event) => handleKey(event, city.name, city.at)}
+                onClick={() => activate(city.name, city.name, `A city mentioned in the proposed expansion.`, "", city.at)}
+                onKeyDown={(event) => handleKey(event, city.name, city.name, "A city mentioned in the proposed expansion.", "", city.at)}
               >
                 <circle className={selected === city.name ? styles.selectedDot : styles.dot} cx={city.x} cy={city.y} r="8" />
                 <text className={styles.cityLabel} x={city.x + 13} y={city.y + 5} aria-hidden="true">{city.name}</text>

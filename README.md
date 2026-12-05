@@ -21,7 +21,9 @@ npm install
 npm run dev
 ```
 
-Open <http://localhost:3000>. Upload an MP3 to enter the listening room. A timestamped WebVTT transcript and episode metadata JSON are optional. Files are read locally in the browser for this UI build; there is no backend, transcript generation, visual generation, or AI agent connected yet. The included San Francisco examples are the exception: when their transcript cues are present, the app matches those cues to the authored visual moments described below.
+Open <http://localhost:3000>. Upload an MP3 to enter the listening room. A timestamped WebVTT transcript enables AI visual preparation and exploration; metadata JSON is optional. The audio remains in the browser. When an AI key is configured, the transcript is sent to the app's server route and then to the OpenAI Responses API to prepare structured visuals. The server validates returned timing and transcript evidence before the player renders it. No audio upload, database, or separate backend service is required for this prototype.
+
+To enable AI visuals, copy `.env.example` to `.env.local`, set `OPENAI_API_KEY`, and restart the dev server. `OPENAI_MODEL` can override the default model. Without a key, the player continues to show the authored San Francisco templates and displays an AI setup message. Preparing visuals and generating an exploration branch each make an API request.
 
 The optional metadata JSON accepts `title`, `creator`, `language`, and `chapters`. Each chapter has a numeric `start` time in seconds and a `title`.
 
@@ -51,8 +53,14 @@ To add a template:
 
 The included biography and regional-map moments are manually authored HTML/SVG
 templates with claims and timing anchored to the bundled San Francisco
-transcript. They are transcript-matched examples, not AI-generated visuals.
-Prompt generation and a visual-generation service are not connected yet.
+transcript. They remain as authored examples. With AI configured, the player
+also prepares a timestamped sequence of structured timelines, concept maps, or
+comparisons from the transcript. Selecting an element pauses playback and shows
+its details; **Explore this idea** creates a connected branch in the same
+canvas. **Return to episode** restores the paused timestamp and resumes audio.
+AI output is validated structured data rendered by app components, never markup
+or code. Transcript-backed points show their evidence; points without transcript
+evidence are marked as AI-generated explanations.
 
 ## Run the static prototype and studio
 

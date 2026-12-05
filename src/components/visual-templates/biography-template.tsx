@@ -1,11 +1,11 @@
 import { useId } from "react";
-import type { BiographyVisualMoment } from "@/lib/visual-template-moments";
+import type { BiographyVisualMoment, VisualInteractionTarget } from "@/lib/visual-template-moments";
 import styles from "./biography-template.module.css";
 
 type BiographyTemplateProps = {
   moment: BiographyVisualMoment;
   currentTime: number;
-  onSeek: (seconds: number) => void;
+  onSelectTarget: (target: VisualInteractionTarget) => void;
 };
 
 function formatTime(seconds: number): string {
@@ -15,7 +15,7 @@ function formatTime(seconds: number): string {
   return `${minutes}:${String(remainder).padStart(2, "0")}`;
 }
 
-export function BiographyTemplate({ moment, currentTime, onSeek }: BiographyTemplateProps) {
+export function BiographyTemplate({ moment, currentTime, onSelectTarget }: BiographyTemplateProps) {
   const titleId = useId();
   const { data } = moment;
   const visibleMilestones = data.milestones.filter((milestone) => milestone.at <= currentTime);
@@ -54,7 +54,7 @@ export function BiographyTemplate({ moment, currentTime, onSeek }: BiographyTemp
                 {index < visibleMilestones.length - 1 && <span className={styles.connector} />}
               </span>
               <div className={styles.milestoneBody}>
-                <button className={styles.milestoneButton} type="button" onClick={() => onSeek(milestone.at)}>
+                <button className={styles.milestoneButton} type="button" onClick={() => onSelectTarget({ id: `milestone-${index}`, label: milestone.label, detail: milestone.detail, at: milestone.at, evidence: milestone.evidence })}>
                   <span>{milestone.label}</span>
                   <time dateTime={`PT${Math.floor(milestone.at)}S`}>{formatTime(milestone.at)}</time>
                 </button>

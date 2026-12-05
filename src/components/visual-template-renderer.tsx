@@ -1,18 +1,19 @@
-import type { VisualMoment } from "@/lib/visual-template-moments";
+import type { VisualInteractionTarget, VisualMoment } from "@/lib/visual-template-moments";
 import { BiographyTemplate } from "./visual-templates/biography-template";
 import RegionalMapTemplate from "./visual-templates/regional-map-template";
+import { GeneratedVisualTemplate } from "./visual-templates/generated-visual-template";
 
 type VisualTemplateRendererProps = {
   moment: VisualMoment;
   currentTime: number;
-  onSeek: (time: number) => void;
+  onSelectTarget: (target: VisualInteractionTarget) => void;
 };
 
 /** Select the authored template for a visual moment. */
 export function VisualTemplateRenderer({
   moment,
   currentTime,
-  onSeek,
+  onSelectTarget,
 }: VisualTemplateRendererProps) {
   switch (moment.templateId) {
     case "biography":
@@ -20,7 +21,7 @@ export function VisualTemplateRenderer({
         <BiographyTemplate
           moment={moment}
           currentTime={currentTime}
-          onSeek={onSeek}
+          onSelectTarget={onSelectTarget}
         />
       );
     case "regional-map":
@@ -28,9 +29,11 @@ export function VisualTemplateRenderer({
         <RegionalMapTemplate
           moment={moment}
           currentTime={currentTime}
-          onSeek={onSeek}
+          onSelectTarget={onSelectTarget}
         />
       );
+    case "generated-visual":
+      return <GeneratedVisualTemplate moment={moment} currentTime={currentTime} onSelectTarget={onSelectTarget} />;
     default:
       return (
         <div role="status" aria-live="polite">
