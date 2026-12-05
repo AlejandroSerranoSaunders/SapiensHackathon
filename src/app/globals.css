@@ -305,6 +305,11 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
 .explore-actions button:disabled { opacity: .55; cursor: wait; }
 .return-episode-action { margin-top: 15px; min-height: 36px; font-size: 10px; }
 .visual-status-note, .visual-loading-note { margin-top: 12px !important; padding: 9px 10px; border-radius: 8px; color: var(--ink-soft); background: #f5f7f2; font-size: 10px; }
+.transcription-consent { margin-top: 16px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: #fafaf6; }
+.transcription-consent p { margin: 0 0 11px; color: var(--muted); font-size: 9px; line-height: 1.55; }
+.transcription-consent .primary-button { min-height: 36px; padding-inline: 13px; font-size: 10px; }
+.transcription-consent .primary-button:disabled { opacity: .55; cursor: wait; }
+.retry-visuals-button { margin-top: 12px; min-height: 34px; font-size: 10px; }
 
 .canvas-visual-scroll { min-height: 0; flex: 1; overflow: auto; }
 .generated-visual { min-height: 100%; padding: clamp(20px, 3.5vw, 42px); display: flex; flex-direction: column; background: radial-gradient(ellipse at 50% 40%, #f8faf5 0%, #fffefa 75%); }

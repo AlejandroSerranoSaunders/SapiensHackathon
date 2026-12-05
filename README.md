@@ -21,9 +21,9 @@ npm install
 npm run dev
 ```
 
-Open <http://localhost:3000>. Upload an MP3 to enter the listening room. A timestamped WebVTT transcript enables AI visual preparation and exploration; metadata JSON is optional. The audio remains in the browser. When an AI key is configured, the transcript is sent to the app's server route and then to the OpenAI Responses API to prepare structured visuals. The server validates returned timing and transcript evidence before the player renders it. No audio upload, database, or separate backend service is required for this prototype.
+Open <http://localhost:3000>. Upload an MP3 to enter the listening room. A timestamped WebVTT transcript enables AI visual preparation and exploration; metadata JSON is optional. Playback audio stays in the browser. When an AI key is configured, the transcript is sent to the app's server route and then to the OpenAI Responses API to prepare structured visuals. Without a VTT file, the listener can explicitly choose to send the MP3 for timestamped transcription first. The app does not persist uploaded audio or need a database or separate backend service for this prototype.
 
-To enable AI visuals, copy `.env.example` to `.env.local`, set `OPENAI_API_KEY`, and restart the dev server. `OPENAI_MODEL` can override the default model. Without a key, the player continues to show the authored San Francisco templates and displays an AI setup message. Preparing visuals and generating an exploration branch each make an API request.
+To enable AI visuals, copy `.env.example` to `.env.local`, set `OPENAI_API_KEY`, and restart the dev server. `OPENAI_MODEL` can override the default model. Timestamped audio transcription currently uses `whisper-1` because the documented segment-timestamp option is supported by that model; OpenAI currently marks it for shutdown on February 26, 2027, so use a VTT sidecar or replace the transcription adapter before then. `OPENAI_TRANSCRIPTION_MODEL` can override it with a compatible model. Without a key, the player continues to show the authored San Francisco templates and displays an AI setup message. Preparing visuals and generating an exploration branch each make an API request.
 
 The optional metadata JSON accepts `title`, `creator`, `language`, and `chapters`. Each chapter has a numeric `start` time in seconds and a `title`.
 
@@ -42,9 +42,9 @@ To add a template:
 1. Define the template's data shape and add a corresponding member to the
    `VisualMoment` union in `src/lib/visual-template-moments.ts`.
 2. Add a React component under `src/components/visual-templates/`. It receives
-   the typed moment, the current playback time, and an `onSeek` callback. Keep
-   progressive display tied to the moment's timestamps and make interactive
-   targets seekable.
+   the typed moment, the current playback time, and an `onSelectTarget` callback.
+   Keep progressive display tied to the moment's timestamps and make interactive
+   targets inspectable and explorable.
 3. Add a `case` for the new `templateId` in `VisualTemplateRenderer`.
 4. Add or extend a moment builder. Match stable phrases in the parsed VTT cues,
    use cue start times for `start`, `end`, and data milestones, and return no
@@ -53,11 +53,16 @@ To add a template:
 
 The included biography and regional-map moments are manually authored HTML/SVG
 templates with claims and timing anchored to the bundled San Francisco
-transcript. They remain as authored examples. With AI configured, the player
-also prepares a timestamped sequence of structured timelines, concept maps, or
-comparisons from the transcript. Selecting an element pauses playback and shows
-its details; **Explore this idea** creates a connected branch in the same
-canvas. **Return to episode** restores the paused timestamp and resumes audio.
+transcript. Additional transcript-grounded examples use the timeline,
+concept-map, and comparison renderers for the 1911 cultural revival, 1906–1915
+recovery arc, 1915 exposition, and fairground-to-Marina land use. The broader
+[visual template catalog](docs/visual-template-catalog.md) lists other forms
+that may fit future episodes; it is a design menu, not a claim that every type
+is implemented. With AI configured, the player also prepares a timestamped
+sequence of structured timelines, concept maps, or comparisons from the
+transcript. Selecting an element pauses playback and shows its details;
+**Explore this idea** creates a connected branch in the same canvas. **Return to
+episode** restores the paused timestamp and resumes audio.
 AI output is validated structured data rendered by app components, never markup
 or code. Transcript-backed points show their evidence; points without transcript
 evidence are marked as AI-generated explanations.

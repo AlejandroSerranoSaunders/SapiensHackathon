@@ -146,6 +146,11 @@ The MVP can be implemented in parallel by assigning one engineer to each workstr
 
 **Owned output:** the visual-moment/branch schema, preparation and exploration operations, and visual renderers. This workstream does not control audio playback or own the player layout.
 
+For a broader menu of candidate artifact templates and suggested interactions,
+see the [visual template catalog](visual-template-catalog.md). The catalog is a
+design backlog: each type still needs a compatible structured data contract,
+renderer, and evidence/source requirements before the visual engine can emit it.
+
 ### 3. Player integration and exploration experience
 
 **Ownership:** connect playback/transcript state to the visual engine and implement the shared listening and exploration flow.
