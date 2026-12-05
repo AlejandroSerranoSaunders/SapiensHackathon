@@ -1,0 +1,1200 @@
+{
+  "schema_version": "1.0",
+  "episode": {
+    "id": "san_francisco_rebuild_demo",
+    "title": "San Francisco Rebuild — 10-minute demo cut",
+    "source_episode": "san_francisco_rebuild",
+    "duration_sec": 603.9,
+    "source_window": {
+      "start": 1507200.0,
+      "end": 2111060.0
+    },
+    "audio": {
+      "mp3": "podcasts/san_francisco_rebuild_demo.mp3",
+      "m4a": "podcasts/san_francisco_rebuild.m4a"
+    },
+    "transcript": {
+      "vtt": "podcasts/san_francisco_rebuild_demo.vtt",
+      "srt": "podcasts/san_francisco_rebuild_demo.srt",
+      "txt": "podcasts/san_francisco_rebuild_demo.txt"
+    },
+    "summary": "Demo excerpt: the graft trials that removed a mayor mid-rebuild, the Symphony as an investment signal, the failed annexation of the Bay Area, and the 1915 fair whose grounds became the Marina.",
+    "asr_corrections": [
+      {
+        "heard": "Abe Roof",
+        "actual": "Abraham 'Abe' Ruef"
+      },
+      {
+        "heard": "Francis Heine",
+        "actual": "Francis J. Heney"
+      },
+      {
+        "heard": "Court Theater",
+        "actual": "Cort Theatre (64 Ellis St)"
+      },
+      {
+        "heard": "Graff trials",
+        "actual": "Graft trials"
+      }
+    ],
+    "audio_url": "podcasts/san_francisco_rebuild_demo.mp3",
+    "transcript_url": "podcasts/san_francisco_rebuild_demo.vtt"
+  },
+  "chunking": {
+    "target_sec": 30.0,
+    "cue_count": 179,
+    "chunk_count": 18
+  },
+  "chunks": [
+    {
+      "id": "chunk-000",
+      "index": 0,
+      "start_sec": 0.56,
+      "end_sec": 30.65,
+      "text": "They were running this massive extortion and bribery ring while the city is literally a destroyed, smoldering ruin trying to rebuild itself. It's pretty brazen. You have refugees waiting in bread lines, you have architects pulling their hair out over blueprints and eminent domain, and these guys are sitting in their nice offices, shaking down the reconstruction money. Every prick laid probably had a kickback attached to it. Exactly. The influx of rebuilding capital was just too tempting to resist, and their greed became too blatant.",
+      "cue_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "entities": {
+        "characters": [
+          "abe-ruef"
+        ],
+        "images": [],
+        "maps": []
+      },
+      "matches": [
+        {
+          "id": "abe-ruef",
+          "type": "character",
+          "name": "Abraham 'Abe' Ruef",
+          "score": 3.0,
+          "reasons": [
+            "timestamp"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chunk-001",
+      "index": 1,
+      "start_sec": 31.22,
+      "end_sec": 65.0,
+      "text": "That blatant, unchecked corruption finally pushed a group of prominent, wealthy citizens to act. They had enough. Yeah. The city could not effectively rebuild if every single contract was being skimmed. A massive investigation was launched, led by former mayor James D. Phelan, a wealthy banker named Rudolph Spreckels, the crusading newspaper editor Fremont Older, and a very aggressive U.S. special prosecutor named Francis Heine. They formed a coalition to take down the machine, and they actually pulled it off right in the middle of the reconstruction.",
+      "cue_ids": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "entities": {
+        "characters": [
+          "fremont-older",
+          "james-phelan",
+          "rudolph-spreckels",
+          "francis-heney"
+        ],
+        "images": [],
+        "maps": []
+      },
+      "matches": [
+        {
+          "id": "fremont-older",
+          "type": "character",
+          "name": "Fremont Older",
+          "score": 4.6,
+          "reasons": [
+            "timestamp",
+            "mention"
+          ],
+          "detail": "Fremont Older, Older"
+        },
+        {
+          "id": "james-phelan",
+          "type": "character",
+          "name": "James D. Phelan",
+          "score": 4.6,
+          "reasons": [
+            "timestamp",
+            "mention"
+          ],
+          "detail": "James D. Phelan, Phelan"
+        },
+        {
+          "id": "rudolph-spreckels",
+          "type": "character",
+          "name": "Rudolph Spreckels",
+          "score": 4.6,
+          "reasons": [
+            "timestamp",
+            "mention"
+          ],
+          "detail": "Rudolph Spreckels, Spreckels"
+        },
+        {
+          "id": "francis-heney",
+          "type": "character",
+          "name": "Francis J. Heney",
+          "score": 4.0,
+          "reasons": [
+            "timestamp",
+            "mention"
+          ],
+          "detail": "Francis Heine"
+        }
+      ]
+    },
+    {
+      "id": "chunk-002",
+      "index": 2,
+      "start_sec": 65.38,
+      "end_sec": 97.06,
+      "text": "They did. The Graff trials were a massive public spectacle. In June 1907, right as the city was making its most critical rebuilding decisions, Mayor Schmitz was formerly found guilty of extortion. Wow. His office was declared vacant by the courts, he was sent to county jail, and he was later sentenced to five years at San Quentin Prison. So they ousted the mayor. Who took over? He was replaced by a clean interim mayor, Dr. Edward R. Taylor, basically to stabilize the government. And what about the architect of the whole operation?",
+      "cue_ids": [
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "entities": {
+        "characters": [
+          "edward-taylor"
+        ],
+        "images": [],
+        "maps": []
+      },
+      "matches": [
+        {
+          "id": "edward-taylor",
+          "type": "character",
+          "name": "Edward Robeson Taylor",
+          "score": 3.6,
+          "reasons": [
+            "timestamp",
+            "mention"
+          ],
+          "detail": "Taylor"
+        }
+      ]
+    },
+    {
+      "id": "chunk-003",
+      "index": 3,
+      "start_sec": 97.16,
+      "end_sec": 138.5,
+      "text": "What happened to the puppet master, Abe Roof? Well, this raises an important question about how power works. The fate of Abe Roof provides a very stark lesson in the realities of justice during massive urban transitions. Roof was eventually found guilty and sentenced to 14 years in prison. Okay, a stiff sentence. But what is truly striking, and what reveals the depth of the systemic issues, is that of all the corporate executives, the utility owners, the contractors, and the politicians involved in this massive citywide web of bribery and extortion, Abe Roof was the only person who actually served serious time in prison. The ultimate fall guy.",
+      "cue_ids": [
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38
+      ],
+      "entities": {
+        "characters": [
+          "abe-ruef"
+        ],
+        "images": [],
+        "maps": []
+      },
+      "matches": [
+        {
+          "id": "abe-ruef",
+          "type": "character",
+          "name": "Abraham 'Abe' Ruef",
+          "score": 1.0,
+          "reasons": [
+            "mention"
+          ],
+          "detail": "Abe Roof"
+        }
+      ]
+    },
+    {
+      "id": "chunk-004",
+      "index": 4,
+      "start_sec": 139.06,
+      "end_sec": 177.11,
+      "text": "Yes. He served four and a half years of his sentence, was entirely stripped of his ability to practice law, and died bankrupt. Man. The supreme irony of the San Francisco graft trials is that Abe Roof, the millionaire power broker who orchestrated the city's politics with absolute control, was utterly ruined and discarded, while the city he tried to extort was simultaneously shaking off the ashes and rising into a new era of immense wealth and power. It's as if the city recognized it had a terminal political tumor, and it had to surgically remove it before the patient could actually heal and grow properly. That's a great way to view it.",
+      "cue_ids": [
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48
+      ],
+      "entities": {
+        "characters": [
+          "abe-ruef"
+        ],
+        "images": [],
+        "maps": []
+      },
+      "matches": [
+        {
+          "id": "abe-ruef",
+          "type": "character",
+          "name": "Abraham 'Abe' Ruef",
+          "score": 1.0,
+          "reasons": [
+            "mention"
+          ],
+          "detail": "Abe Roof"
+        }
+      ]
+    },
+    {
+      "id": "chunk-005",
+      "index": 5,
+      "start_sec": 177.86,
+      "end_sec": 212.37,
+      "text": "It's an incredible sequence of events. Just a couple of years. They have established a solidifying street grid. They have beaten back the bubonic plague using modern science, and they have literally cleansed City Hall of its corrupt leadership. So with all of those existential threats neutralized, where does the city even go from there? It goes on the offensive. With the physical infrastructure underway and the political foundation stabilizing, San Francisco was no longer just trying to survive. Right. It looked to reclaim its soul, its prestige, and aggressively assert its dominance over the surrounding region.",
+      "cue_ids": [
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60
+      ],
+      "entities": {
+        "characters": [],
+        "images": [
+          "cort-theatre"
+        ],
+        "maps": []
+      },
+      "matches": [
+        {
+          "id": "cort-theatre",
+          "type": "image",
+          "name": "Cort Theatre, 64 Ellis Street",
+          "score": 0.6,
+          "reasons": [
+            "mention"
+          ],
+          "detail": "Street"
+        }
+      ]
+    },
+    {
+      "id": "chunk-006",
+      "index": 6,
+      "start_sec": 212.6,
+      "end_sec": 244.0,
+      "text": "It entered this phase of intense cultural resurrection and, frankly, imperial ambition. This is the pivot that I find most fascinating, because the source material points out some highly specific strategic moves the city made to prove to the world that it was back. And they didn't just start with building more factories or shipping piers. They went straight for high culture. Yes. The cultural rehabilitation was vital for the city's self-image. In 1911, just five short years after the total devastation of the earthquake, the Court Theater opens in the Tenderloin neighborhood.",
+      "cue_ids": [
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69
+      ],
+      "entities": {
+        "characters": [],
+        "images": [
+          "cort-theatre"
+        ],
+        "maps": []
+      },
+      "matches": [
+        {
+          "id": "cort-theatre",
+          "type": "image",
+          "name": "Cort Theatre, 64 Ellis Street",
+          "score": 4.0,
+          "reasons": [
+            "timestamp",
+            "mention"
+          ],
+          "detail": "Court Theater"
+        }
+      ]
+    },
+    {
+      "id": "chunk-007",
+      "index": 7,
+      "start_sec": 244.18,
+      "end_sec": 275.4,
+      "text": "A theater, really? Yes, and it was a massive, opulent structure, one of the largest theaters in the city at the time. And in December of that exact same year, it hosted the very first concert of the newly formed San Francisco Symphony. Just five years after the city was a burning refugee camp, they built a symphony. That is unbelievable. They did. The sheer willpower behind it was immense. The effort was championed by Joseph Redding. He was a fascinating figure. A prominent lawyer, an opera librettist, and a chess polymath. Well, quite the resume.",
+      "cue_ids": [
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82
+      ],
+      "entities": {
+        "characters": [
+          "joseph-redding"
+        ],
+        "images": [
+          "sfs-1911"
+        ],
+        "maps": []
+      },
+      "matches": [
+        {
+          "id": "joseph-redding",
+          "type": "character",
+          "name": "Joseph D. Redding",
+          "score": 4.6,
+          "reasons": [
+            "timestamp",
+            "mention"
+          ],
+          "detail": "Joseph Redding, Redding"
+        },
+        {
+          "id": "sfs-1911",
+          "type": "image",
+          "name": "San Francisco Symphony, 8 December 1911",
+          "score": 4.6,
+          "reasons": [
+            "timestamp",
+            "mention"
+          ],
+          "detail": "San Francisco Symphony, December"
+        }
+      ]
+    },
+    {
+      "id": "chunk-008",
+      "index": 8,
+      "start_sec": 275.7,
+      "end_sec": 307.32,
+      "text": "Yeah. He was instrumental in securing the funding and helped hire the renowned composer Henry Kimball Hadley as the symphony's first conductor. Creating a symphony wasn't just about music. It was a massive statement of civilization and permanence. Well, it's a signal to those East Coast investors we talked about earlier. It says, look, we aren't a frontier mining town anymore, and we aren't a disaster zone. We have high culture. Your money is safe here. Exactly. But their ambition didn't stop at the concert hall, did it? It became intensely territorial.",
+      "cue_ids": [
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93
+      ],
+      "entities": {
+        "characters": [
+          "henry-hadley"
+        ],
+        "images": [],
+        "maps": []
+      },
+      "matches": [
+        {
+          "id": "henry-hadley",
+          "type": "character",
+          "name": "Henry Kimball Hadley",
+          "score": 5.6,
+          "reasons": [
+            "timestamp",
+            "mention"
+          ],
+          "detail": "Henry Kimball Hadley, Kimball Hadley, Hadley"
+        }
+      ]
+    },
+    {
+      "id": "chunk-009",
+      "index": 9,
+      "start_sec": 307.84,
+      "end_sec": 344.82,
+      "text": "It did. And this reveals the psychological state of the city's leadership. In 1912, a major political push began called the Greater San Francisco Movement. What was that? San Francisco literally attempted to formally annex southern Marin County, northern San Mateo County, and a massive chunk of Alameda County across the Bay, which included the major cities of Oakland, Piedmont, and Berkeley. Wait, they essentially wanted to swallow up the entire Bay Area and bring it under the control of San Francisco City Hall. Exactly. The explicit model they were citing in their political campaigns was New York City, which had consolidated its five boroughs in 1898.",
+      "cue_ids": [
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102
+      ],
+      "entities": {
+        "characters": [],
+        "images": [],
+        "maps": [
+          "greater-san-francisco-annexation-map,-1912"
+        ]
+      },
+      "matches": [
+        {
+          "id": "greater-san-francisco-annexation-map,-1912",
+          "type": "map",
+          "name": "Greater San Francisco annexation map, 1912",
+          "score": 3.6,
+          "reasons": [
+            "timestamp",
+            "mention"
+          ],
+          "detail": "1912"
+        }
+      ]
+    },
+    {
+      "id": "chunk-010",
+      "index": 10,
+      "start_sec": 345.14,
+      "end_sec": 376.34,
+      "text": "Okay, I see. Here's where it gets really interesting because I have to point out the absolute arrogance of this strategy. Oh, it's incredibly arrogant. Think about the timeline. San Francisco is like a guy who just got out of the intensive care unit after a horrific near-fatal car accident.",
+      "cue_ids": [
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109
+      ],
+      "entities": {
+        "characters": [],
+        "images": [],
+        "maps": []
+      },
+      "matches": []
+    },
+    {
+      "id": "chunk-011",
+      "index": 11,
+      "start_sec": 376.72,
+      "end_sec": 414.24,
+      "text": "He's barely out of his casts. He's still learning how to walk again. And the very first thing he does is march over to his neighbor's house, kick the front door in, and say, I'm taking over your property so I can build a bigger mansion. It is the definition of extreme overcompensation. If we analyze the psychology of this recovering city, rebuilding a symphony from scratch and attempting to forcibly annex independent neighboring counties are acts of immense civic pride, bordering on hubris. San Francisco was terrified of losing its status as the premier city of the American West to rising rivals like Los Angeles or Seattle.",
+      "cue_ids": [
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120
+      ],
+      "entities": {
+        "characters": [],
+        "images": [],
+        "maps": []
+      },
+      "matches": []
+    },
+    {
+      "id": "chunk-012",
+      "index": 12,
+      "start_sec": 414.5,
+      "end_sec": 446.1,
+      "text": "It needed to prove to the world, and perhaps most importantly to itself, that it was still the undisputed Paris of the West, and not just a recovering victim of a geologic accident. And did the power grab work? Like, did they actually manage to annex the surrounding land? They did not. Okay. The East Bay, particularly Oakland, which had actually absorbed many of San Francisco's refugees and businesses after the quake and experienced its own boom, mounted fierce opposition in the state legislature. Yeah, Oakland was like, no way. Exactly. They successfully defeated the expansion plan.",
+      "cue_ids": [
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131
+      ],
+      "entities": {
+        "characters": [],
+        "images": [],
+        "maps": [
+          "panama-pacific-international-exposition-ground-plan,-1915"
+        ]
+      },
+      "matches": [
+        {
+          "id": "panama-pacific-international-exposition-ground-plan,-1915",
+          "type": "map",
+          "name": "Panama-Pacific International Exposition ground plan, 1915",
+          "score": 0.6,
+          "reasons": [
+            "mention"
+          ],
+          "detail": "plan"
+        }
+      ]
+    },
+    {
+      "id": "chunk-013",
+      "index": 13,
+      "start_sec": 447.0,
+      "end_sec": 482.14,
+      "text": "San Francisco's leaders were incredibly persistent, though. They actually tried to push the annexation again in 1917, 1923, and 1928, but they all failed. So the Bay Area remains politically fractured. Yes. However, their desperate need for a grand, undeniable, physical showcase of their recovery did eventually find a massive outlet. And that brings us to the ultimate victory lap. Just nine years after the city was nearly erased from the map, they decided to throw a party and invite the entire planet to witness their resurrection. The 1915 Panama Pacific International Exposition.",
+      "cue_ids": [
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141
+      ],
+      "entities": {
+        "characters": [],
+        "images": [
+          "tower-of-jewels",
+          "palace-of-fine-arts-1915"
+        ],
+        "maps": [
+          "panama-pacific-international-exposition-ground-plan,-1915"
+        ]
+      },
+      "matches": [
+        {
+          "id": "panama-pacific-international-exposition-ground-plan,-1915",
+          "type": "map",
+          "name": "Panama-Pacific International Exposition ground plan, 1915",
+          "score": 3.6,
+          "reasons": [
+            "timestamp",
+            "mention"
+          ],
+          "detail": "1915"
+        },
+        {
+          "id": "tower-of-jewels",
+          "type": "image",
+          "name": "Tower of Jewels at night",
+          "score": 3.0,
+          "reasons": [
+            "timestamp"
+          ]
+        },
+        {
+          "id": "palace-of-fine-arts-1915",
+          "type": "image",
+          "name": "Palace of Fine Arts, 1915",
+          "score": 0.6,
+          "reasons": [
+            "mention"
+          ],
+          "detail": "1915"
+        }
+      ]
+    },
+    {
+      "id": "chunk-014",
+      "index": 14,
+      "start_sec": 482.37,
+      "end_sec": 516.14,
+      "text": "Massive event. It was. Officially, this massive World's Fair was held to celebrate the completion and opening of the Panama Canal, which was, you know, a monumental engineering achievement for the United States. Sure. Officially. But unofficially and much more practically for the locals, it was San Francisco's way of forcing the global community to come and see a vibrant, completely rebuilt, economically thriving city. The timeline is just staggering to comprehend. You start in 1906 with total ashes, heavily manipulated death toll, and 80% of the city in ruins.",
+      "cue_ids": [
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151
+      ],
+      "entities": {
+        "characters": [],
+        "images": [],
+        "maps": []
+      },
+      "matches": []
+    },
+    {
+      "id": "chunk-015",
+      "index": 15,
+      "start_sec": 516.28,
+      "end_sec": 547.16,
+      "text": "You move through the bubonic plague and the total dismantling of the corrupt mayor's office in 1907. Yeah. And by 1915, you are hosting a world-class international exposition with massive pavilions, millions of visitors, and cutting-edge technology on display. It is a stunning, almost unbelievable pace of urban recovery. They constructed this immense, beautiful, sprawling fairground along the northern waterfront. I've seen pictures. It looked like a dream city.",
+      "cue_ids": [
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159
+      ],
+      "entities": {
+        "characters": [],
+        "images": [
+          "palace-of-fine-arts-1915"
+        ],
+        "maps": [
+          "panama-pacific-international-exposition-ground-plan,-1915"
+        ]
+      },
+      "matches": [
+        {
+          "id": "palace-of-fine-arts-1915",
+          "type": "image",
+          "name": "Palace of Fine Arts, 1915",
+          "score": 0.6,
+          "reasons": [
+            "mention"
+          ],
+          "detail": "1915"
+        },
+        {
+          "id": "panama-pacific-international-exposition-ground-plan,-1915",
+          "type": "map",
+          "name": "Panama-Pacific International Exposition ground plan, 1915",
+          "score": 0.6,
+          "reasons": [
+            "mention"
+          ],
+          "detail": "1915"
+        }
+      ]
+    },
+    {
+      "id": "chunk-016",
+      "index": 16,
+      "start_sec": 547.44,
+      "end_sec": 582.78,
+      "text": "It really did. Now, to pull this off so quickly, the grand buildings of the exposition were mostly constructed out of a temporary material called staff, which is a mixture of plaster and burlap. Plaster and burlap. Yeah. They were designed to look like solid marble and stone, but they were ephemeral. They were almost all demolished after the exposition ended. Just torn down. Yep. The one major exception is the rebuilt Palace of Fine Arts, which was eventually recreated in solid concrete and still survives today as a beloved landmark. So, you have this massive tract of waterfront land where all these temporary fairground buildings stood, and then they tear them all down.",
+      "cue_ids": [
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171
+      ],
+      "entities": {
+        "characters": [],
+        "images": [
+          "palace-of-fine-arts-1915"
+        ],
+        "maps": []
+      },
+      "matches": [
+        {
+          "id": "palace-of-fine-arts-1915",
+          "type": "image",
+          "name": "Palace of Fine Arts, 1915",
+          "score": 5.6,
+          "reasons": [
+            "timestamp",
+            "mention"
+          ],
+          "detail": "Palace of Fine Arts, Fine Arts, Arts"
+        }
+      ]
+    },
+    {
+      "id": "chunk-017",
+      "index": 17,
+      "start_sec": 583.01,
+      "end_sec": 603.48,
+      "text": "What happened to that land? Well, the city wasn't going to let prime waterfront real estate just sit empty. The remainder of the fairgrounds, much of which was actually built on sandy fill dirt and debris pushed into the bay. Okay, debris from the earthquake. Exactly. That land was subsequently redeveloped into a brand new, highly desirable residential neighborhood, the Marina District.",
+      "cue_ids": [
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178
+      ],
+      "entities": {
+        "characters": [],
+        "images": [
+          "marina-1989"
+        ],
+        "maps": []
+      },
+      "matches": [
+        {
+          "id": "marina-1989",
+          "type": "image",
+          "name": "Marina District damage, 1989",
+          "score": 3.0,
+          "reasons": [
+            "timestamp"
+          ]
+        }
+      ]
+    }
+  ],
+  "entities": {
+    "characters": [
+      {
+        "id": "abe-ruef",
+        "name": "Abraham 'Abe' Ruef",
+        "role": "Political boss / attorney",
+        "era": "1864–1936",
+        "bio": "The 'Curly Boss' who built the Union Labor Party around Schmitz, funding his 1901 campaign and writing the platform while holding no office himself. Convicted in the graft trials, sentenced to 14 years, served about four and a half, was disbarred, and died broke.",
+        "why_here": "The window opens on his operation: 'the toll booth for doing business in San Francisco'.",
+        "audio_ts_sec": 0.0,
+        "audio_label": "00:00",
+        "image": {
+          "page": "https://commons.wikimedia.org/wiki/File:Abe_Ruef_1907-08.jpg",
+          "thumb": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Abe_Ruef_1907-08.jpg",
+          "credit": "Unknown",
+          "license": "Public domain"
+        },
+        "type": "character",
+        "display": "Abraham 'Abe' Ruef",
+        "terms": [
+          "Abraham 'Abe' Ruef",
+          "Abraham Abe Ruef",
+          "Abe Ruef",
+          "Ruef",
+          "Abe Roof"
+        ],
+        "chunks": [
+          "chunk-000",
+          "chunk-003",
+          "chunk-004"
+        ],
+        "primary_chunk": "chunk-000"
+      },
+      {
+        "id": "james-phelan",
+        "name": "James D. Phelan",
+        "role": "Former mayor; graft prosecutor",
+        "era": "1861–1930",
+        "bio": "Wealthy banker and mayor of San Francisco from 1897 to 1902, later a U.S. Senator. Helped organize and fund the prosecution of the Union Labor machine.",
+        "why_here": "Led the coalition that took down the machine mid-rebuild.",
+        "audio_ts_sec": 43.8,
+        "audio_label": "00:43",
+        "image": {
+          "page": "https://commons.wikimedia.org/wiki/File:James_D._Phelan.jpg",
+          "thumb": "https://upload.wikimedia.org/wikipedia/commons/9/91/James_D._Phelan.jpg",
+          "credit": "Unknown",
+          "license": "Public domain"
+        },
+        "type": "character",
+        "display": "James D. Phelan",
+        "terms": [
+          "James D. Phelan",
+          "James Phelan",
+          "Phelan"
+        ],
+        "chunks": [
+          "chunk-001"
+        ],
+        "primary_chunk": "chunk-001"
+      },
+      {
+        "id": "rudolph-spreckels",
+        "name": "Rudolph Spreckels",
+        "role": "Banker / reform funder",
+        "era": "1875–1958",
+        "bio": "Heir to the Spreckels sugar and utility fortune who put his own money behind the graft investigation and prosecution.",
+        "why_here": "Bankrolled the anti-corruption case.",
+        "audio_ts_sec": 48.8,
+        "audio_label": "00:48",
+        "image": {
+          "page": "https://commons.wikimedia.org/wiki/File:Rudolph_Spreckels_001.jpg",
+          "thumb": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Rudolph_Spreckels_001.jpg",
+          "credit": "George Habenicht",
+          "license": "Public domain"
+        },
+        "type": "character",
+        "display": "Rudolph Spreckels",
+        "terms": [
+          "Rudolph Spreckels",
+          "Spreckels"
+        ],
+        "chunks": [
+          "chunk-001"
+        ],
+        "primary_chunk": "chunk-001"
+      },
+      {
+        "id": "fremont-older",
+        "name": "Fremont Older",
+        "role": "Newspaper editor",
+        "era": "1856–1935",
+        "bio": "Progressive editor of the San Francisco Bulletin whose reporting and editorials drove public pressure for the graft trials.",
+        "why_here": "The press half of the reform coalition.",
+        "audio_ts_sec": 54.8,
+        "audio_label": "00:54",
+        "image": {
+          "page": "https://commons.wikimedia.org/wiki/File:Fremont_Older_1919.jpg",
+          "thumb": "https://upload.wikimedia.org/wikipedia/commons/0/09/Fremont_Older_1919.jpg",
+          "credit": "Unknown",
+          "license": "Public domain"
+        },
+        "type": "character",
+        "display": "Fremont Older",
+        "terms": [
+          "Fremont Older",
+          "Older"
+        ],
+        "chunks": [
+          "chunk-001"
+        ],
+        "primary_chunk": "chunk-001"
+      },
+      {
+        "id": "francis-heney",
+        "name": "Francis J. Heney",
+        "role": "Special prosecutor",
+        "era": "1859–1937",
+        "bio": "Hard-charging prosecutor brought in from outside to run the graft cases; later famous for the Arizona land-fraud prosecutions, where he was shot in court.",
+        "why_here": "The courtroom antagonist to Schmitz and Ruef.",
+        "audio_ts_sec": 54.8,
+        "audio_label": "00:54",
+        "image": {
+          "page": "https://commons.wikimedia.org/wiki/File:Francis_j_heney.png",
+          "thumb": "https://upload.wikimedia.org/wikipedia/commons/3/36/Francis_j_heney.png",
+          "credit": "Unknown",
+          "license": "Public domain"
+        },
+        "type": "character",
+        "display": "Francis J. Heney",
+        "terms": [
+          "Francis J. Heney",
+          "Francis Heney",
+          "Heney",
+          "Francis Heine"
+        ],
+        "chunks": [
+          "chunk-001"
+        ],
+        "primary_chunk": "chunk-001"
+      },
+      {
+        "id": "edward-taylor",
+        "name": "Edward Robeson Taylor",
+        "role": "Interim mayor, 1907–1910",
+        "era": "1838–1923",
+        "bio": "Physician, lawyer and poet installed as a clean interim mayor after Schmitz was removed, to stabilize a government mid-scandal.",
+        "why_here": "The caretaker who replaced the convicted mayor.",
+        "audio_ts_sec": 87.8,
+        "audio_label": "01:27",
+        "image": {
+          "page": "https://commons.wikimedia.org/wiki/File:Edward_Robeson_Taylor.jpg",
+          "thumb": "https://upload.wikimedia.org/wikipedia/commons/3/36/Edward_Robeson_Taylor.jpg",
+          "credit": "Isaiah West Taber",
+          "license": "Public domain"
+        },
+        "type": "character",
+        "display": "Edward Robeson Taylor",
+        "terms": [
+          "Edward Robeson Taylor",
+          "Robeson Taylor",
+          "Taylor"
+        ],
+        "chunks": [
+          "chunk-002"
+        ],
+        "primary_chunk": "chunk-002"
+      },
+      {
+        "id": "joseph-redding",
+        "name": "Joseph D. Redding",
+        "role": "Lawyer / librettist / symphony founder",
+        "era": "1859–1932",
+        "bio": "Lawyer, opera librettist (Victor Herbert's Natoma), and chess problemist who was instrumental in founding the San Francisco Symphony and hiring its first conductor.",
+        "why_here": "Shows the city buying high culture as an investment signal.",
+        "audio_ts_sec": 265.8,
+        "audio_label": "04:25",
+        "image": {
+          "page": "https://commons.wikimedia.org/wiki/File:Joseph_D._Redding.png",
+          "thumb": "https://upload.wikimedia.org/wikipedia/commons/4/42/Joseph_D._Redding.png",
+          "credit": "San Francisco Examiner staff artist",
+          "license": "Public domain"
+        },
+        "type": "character",
+        "display": "Joseph D. Redding",
+        "terms": [
+          "Joseph D. Redding",
+          "Joseph Redding",
+          "Redding"
+        ],
+        "chunks": [
+          "chunk-007"
+        ],
+        "primary_chunk": "chunk-007"
+      },
+      {
+        "id": "henry-hadley",
+        "name": "Henry Kimball Hadley",
+        "role": "Composer / first SFS conductor",
+        "era": "1871–1937",
+        "bio": "American composer and conductor hired as the San Francisco Symphony's first music director, serving from 1911 to 1915.",
+        "why_here": "Conducted the orchestra five years after the fire.",
+        "audio_ts_sec": 280.8,
+        "audio_label": "04:40",
+        "image": {
+          "page": "https://commons.wikimedia.org/wiki/File:Henry_Hadley,_conductor_of_the_Seattle_Symphony,_1911_(MOHAI_8287).jpg",
+          "thumb": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Henry_Hadley%2C_conductor_of_the_Seattle_Symphony%2C_1911_%28MOHAI_8287%29.jpg",
+          "credit": "George Prince",
+          "license": "Public domain"
+        },
+        "type": "character",
+        "display": "Henry Kimball Hadley",
+        "terms": [
+          "Henry Kimball Hadley",
+          "Kimball Hadley",
+          "Hadley"
+        ],
+        "chunks": [
+          "chunk-008"
+        ],
+        "primary_chunk": "chunk-008"
+      }
+    ],
+    "images": [
+      {
+        "id": "cort-theatre",
+        "title": "Cort Theatre, 64 Ellis Street",
+        "caption": "The Tenderloin house, opened 1911, where the new San Francisco Symphony played its first seasons. Demolished in 1941.",
+        "beat": "1911 · cultural resurrection",
+        "audio_ts_sec": 241.8,
+        "source": "Wikimedia Commons",
+        "image": {
+          "page": "https://commons.wikimedia.org/wiki/File:Cort_Theatre,_Theatre_Magazine,_August_1912.png",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Cort_Theatre%2C_Theatre_Magazine%2C_August_1912.png/960px-Cort_Theatre%2C_Theatre_Magazine%2C_August_1912.png",
+          "credit": "Theatre Magazine",
+          "license": "Public domain"
+        },
+        "type": "image",
+        "display": "Cort Theatre, 64 Ellis Street",
+        "terms": [
+          "Cort Theatre, 64 Ellis Street",
+          "64 Ellis Street",
+          "Cort Theatre",
+          "Ellis Street",
+          "Street",
+          "Court Theater"
+        ],
+        "chunks": [
+          "chunk-005",
+          "chunk-006"
+        ],
+        "primary_chunk": "chunk-005"
+      },
+      {
+        "id": "sfs-1911",
+        "title": "San Francisco Symphony, 8 December 1911",
+        "caption": "The orchestra at its first concert, five years after the fire.",
+        "beat": "1911 · cultural resurrection",
+        "audio_ts_sec": 253.8,
+        "source": "Wikimedia Commons",
+        "image": {
+          "page": "https://commons.wikimedia.org/wiki/File:San_Francisco_Symphony,_December_8,_1911.png",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/San_Francisco_Symphony%2C_December_8%2C_1911.png/1280px-San_Francisco_Symphony%2C_December_8%2C_1911.png",
+          "credit": "Unknown",
+          "license": "Public domain"
+        },
+        "type": "image",
+        "display": "San Francisco Symphony, 8 December 1911",
+        "terms": [
+          "San Francisco Symphony, 8 December 1911",
+          "San Francisco Symphony",
+          "Symphony December",
+          "8 December 1911",
+          "December"
+        ],
+        "chunks": [
+          "chunk-007"
+        ],
+        "primary_chunk": "chunk-007"
+      },
+      {
+        "id": "tower-of-jewels",
+        "title": "Tower of Jewels at night",
+        "caption": "The PPIE's 435-foot tower, covered in cut-glass 'novagems'.",
+        "beat": "1915 · the victory lap",
+        "audio_ts_sec": 477.8,
+        "source": "Wikimedia Commons",
+        "image": {
+          "page": "https://commons.wikimedia.org/wiki/File:Tower_jewels_night.jpg",
+          "thumb": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Tower_jewels_night.jpg",
+          "credit": "Unknown",
+          "license": "Public domain"
+        },
+        "type": "image",
+        "display": "Tower of Jewels at night",
+        "terms": [
+          "Tower of Jewels at night",
+          "Tower of Jewels",
+          "at night"
+        ],
+        "chunks": [
+          "chunk-013"
+        ],
+        "primary_chunk": "chunk-013"
+      },
+      {
+        "id": "palace-of-fine-arts-1915",
+        "title": "Palace of Fine Arts, 1915",
+        "caption": "Postcard of the fair's only major building still standing.",
+        "beat": "1915 → today",
+        "audio_ts_sec": 568.8,
+        "source": "Wikimedia Commons",
+        "image": {
+          "page": "https://commons.wikimedia.org/wiki/File:Palace_of_Fine_Arts_Postcard_from_the_Panama-Pacific_Exposition.jpg",
+          "thumb": "https://upload.wikimedia.org/wikipedia/commons/3/38/Palace_of_Fine_Arts_Postcard_from_the_Panama-Pacific_Exposition.jpg",
+          "credit": "Pacific Novelty Co.",
+          "license": "Public domain"
+        },
+        "type": "image",
+        "display": "Palace of Fine Arts, 1915",
+        "terms": [
+          "Palace of Fine Arts, 1915",
+          "Palace of Fine Arts",
+          "Fine Arts",
+          "Arts",
+          "1915"
+        ],
+        "chunks": [
+          "chunk-013",
+          "chunk-015",
+          "chunk-016"
+        ],
+        "primary_chunk": "chunk-013"
+      },
+      {
+        "id": "marina-1989",
+        "title": "Marina District damage, 1989",
+        "caption": "Collapsed buildings the day after Loma Prieta.",
+        "beat": "closing line · the 1989 bill",
+        "audio_ts_sec": 600.3,
+        "source": "Wikimedia Commons",
+        "image": {
+          "page": "https://commons.wikimedia.org/wiki/File:Damage_in_San_Francisco's_Marina_District_the_day_after_the_October_1989_Loma_Prieta_earthquake_struck.jpg",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Damage_in_San_Francisco%27s_Marina_District_the_day_after_the_October_1989_Loma_Prieta_earthquake_struck.jpg/1280px-Damage_in_San_Francisco%27s_Marina_District_the_day_after_the_October_1989_Loma_Prieta_earthquake_struck.jpg",
+          "credit": "Nancy Wong",
+          "license": "CC BY-SA 3.0 — attribution required"
+        },
+        "type": "image",
+        "display": "Marina District damage, 1989",
+        "terms": [
+          "Marina District damage, 1989",
+          "Marina District damage",
+          "District damage",
+          "damage",
+          "1989"
+        ],
+        "chunks": [
+          "chunk-017"
+        ],
+        "primary_chunk": "chunk-017"
+      }
+    ],
+    "maps": [
+      {
+        "id": "greater-san-francisco-annexation-map,-1912",
+        "title": "Greater San Francisco annexation map, 1912",
+        "covers": "1912 · the failed land grab",
+        "what_it_shows": "The proposed consolidation of San Francisco with southern Marin, northern San Mateo, and Alameda County (Oakland, Berkeley, Piedmont).",
+        "why_here": "Shows the scale of the ambition that Oakland helped kill.",
+        "source": "Needs sourcing: search David Rumsey for 'Greater San Francisco 1912'; contemporary maps ran in the San Francisco Call and Oakland Tribune.",
+        "url": null,
+        "thumb": null,
+        "license": null,
+        "audio_ts_sec": 311.8,
+        "status": "needs_sourcing",
+        "type": "map",
+        "display": "Greater San Francisco annexation map, 1912",
+        "terms": [
+          "Greater San Francisco annexation map, 1912",
+          "Greater San Francisco annexation map",
+          "annexation map",
+          "1912"
+        ],
+        "chunks": [
+          "chunk-009"
+        ],
+        "primary_chunk": "chunk-009"
+      },
+      {
+        "id": "panama-pacific-international-exposition-ground-plan,-1915",
+        "title": "Panama-Pacific International Exposition ground plan, 1915",
+        "covers": "1915 · the victory lap",
+        "what_it_shows": "Pavilion layout along the northern waterfront, including the Tower of Jewels and Palace of Fine Arts.",
+        "why_here": "Overlaying it on today's Marina District is the episode's closing punch.",
+        "source": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/File:Panama-Pacific_International_Exposition_map.jpg",
+        "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Panama-Pacific_International_Exposition_map.jpg/960px-Panama-Pacific_International_Exposition_map.jpg",
+        "license": "Public domain",
+        "audio_ts_sec": 477.8,
+        "status": "verified",
+        "type": "map",
+        "display": "Panama-Pacific International Exposition ground plan, 1915",
+        "terms": [
+          "Panama-Pacific International Exposition ground plan, 1915",
+          "Panama-Pacific International Exposition ground plan",
+          "ground plan",
+          "1915",
+          "plan"
+        ],
+        "chunks": [
+          "chunk-012",
+          "chunk-013",
+          "chunk-015"
+        ],
+        "primary_chunk": "chunk-012"
+      }
+    ]
+  }
+}

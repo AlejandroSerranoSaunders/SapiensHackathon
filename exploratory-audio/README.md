@@ -1,17 +1,46 @@
 # Fieldnotes: Audio, made visible
 
-An exploratory simulated HTML/CSS/JavaScript prototype for pairing an audio episode with a visual story thread. The visuals change to suit the point being discussed: a campaign route map, an Alpine elevation profile, and a Cannae battle-formation diagram. Episode audio, timings, sample cues, and exploration responses are illustrative and prewritten; no live audio, generated content, or backend is involved.
+Two HTML/CSS/JavaScript surfaces for pairing an audio episode with a visual
+story thread:
+
+- `index.html` — the simulated Hannibal interaction study: route map, Alpine
+  elevation profile, Cannae formation, prewritten cues and exploration answers.
+- `episode.html` — the data-driven San Francisco demo: real `san_francisco_rebuild_demo.mp3`,
+  its 179-cue transcript grouped into 18 chunks, and the characters, images, and
+  maps mapped to each chunk.
 
 ## Run locally
 
-Open `index.html` in a modern browser. The page loads its stylesheet and script from this folder. An internet connection may be needed for the optional Google Fonts.
+From the repo root:
 
-## Prototype controls
+```sh
+python3 scripts/serve.sh
+```
 
-- Use the player controls to play or pause, seek on the timeline, skip 15 seconds backward or forward, and change playback speed.
-- Open the chapter list to jump to a chapter, or use the scene dots to switch visual chapters.
-- Follow the route map, Alpine crossing profile, and Cannae battle diagram as the simulated episode advances.
-- Select a labeled place on the map to open an exploration prompt. Submit a question or choose a suggested prompt to see a prewritten example response, then return to resume the episode at its paused moment.
-- Zoom or reset the map, open or close the transcript, and use the information button to read about the demo.
+- Listening demo: <http://127.0.0.1:8000/exploratory-audio/episode.html>
+- Hannibal prototype: <http://127.0.0.1:8000/exploratory-audio/>
+- Mapping studio: <http://127.0.0.1:8000/studio/>
 
-This is an interaction study, not a finished product or a source of historical guidance.
+Opening the files with `file://` will not work for `episode.html` because it
+fetches the episode JSON and audio.
+
+## Episode controls
+
+- Play/pause, 15-second skips, timeline seeking, and speed control.
+- The current transcript chunk is highlighted and the context stage shows what
+  is available for that passage: people, images, and maps.
+- Click a chip to open its card inline. Playback pauses; use the play button in
+  the sticky player to continue.
+- Click any transcript chunk to jump there. Context updates to that chunk.
+- "Hear this moment" inside a card seeks to the entity's mapped timestamp.
+
+## Reusable components
+
+`components/context-components.js` and `components/context-components.css`
+define `<context-stage>`, `<bio-card>`, and `<media-card>`. See
+[`components/README.md`](components/README.md) for the API and usage.
+
+The Hannibal prototype is an interaction study; its audio, visuals, and example
+responses are simulated. The San Francisco demo uses the real episode audio and
+transcript, but its mapped content is illustrative and needs source review
+before publication.

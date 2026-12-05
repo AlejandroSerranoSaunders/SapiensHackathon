@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f3ee">
+  <link rel="icon" href="data:,">
+  <title>Fieldnotes — San Francisco Rebuild</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="accessibility.css">
+  <link rel="stylesheet" href="components/context-components.css">
+  <link rel="stylesheet" href="listen.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="Fieldnotes home"><span class="brand-mark">f.</span><span>fieldnotes</span></a>
+    <div class="top-context"><span class="live-dot"></span> SAN FRANCISCO REBUILD · REAL AUDIO + TRANSCRIPT</div>
+    <a class="demo-link" href="index.html">← Hannibal prototype</a>
+  </header>
+
+  <main class="listen-shell">
+    <section class="listen-intro">
+      <div class="eyebrow"><span class="eyebrow-line"></span> THE AUDIO ATLAS <span class="issue">NO. 02</span></div>
+      <h1>San Francisco Rebuild.</h1>
+    </section>
+
+    <section class="player-card listen-player" aria-label="Episode player">
+      <div class="player-heading">
+        <div class="episode-art sf-art" aria-hidden="true"><div class="art-sun"></div><div class="art-hill art-hill-back"></div><div class="art-hill art-hill-front"></div><span>SAN<br>FRAN<br>CISCO</span></div>
+        <div class="episode-meta">
+          <div class="eyebrow small" id="episodeKicker">HISTORY · 10 MIN</div>
+          <h2 id="episodeTitle">San Francisco Rebuild</h2>
+          <p id="episodeSummary">Loading episode…</p>
+          <div class="host-line"><span class="host-avatar">S</span> A Fieldnotes demo <span class="host-sep">·</span> <span id="chunkLabel">18 transcript chunks</span></div>
+        </div>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-track" id="progressTrack" role="slider" tabindex="0" aria-label="Episode progress" aria-valuemin="0" aria-valuemax="604" aria-valuenow="0">
+          <div class="progress-fill" id="progressFill"></div>
+          <div class="progress-thumb" id="progressThumb"></div>
+        </div>
+        <div class="time-row"><span id="currentTime">00:00</span><span class="time-label" id="timeLabel">CONTEXT FOLLOWS THE TRANSCRIPT</span><span id="duration">00:00</span></div>
+      </div>
+
+      <div class="transport">
+        <button class="text-control" id="backButton" aria-label="Back 15 seconds">↶ <span>15</span></button>
+        <button class="play-button" id="playButton" aria-label="Play episode"><svg class="play-icon" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg><svg class="pause-icon" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM15 5h4v14h-4z"/></svg></button>
+        <button class="text-control" id="forwardButton" aria-label="Forward 15 seconds">↷ <span>15</span></button>
+        <span class="playing-label" id="playingLabel">READY WHEN YOU ARE</span>
+        <button class="speed-button" id="speedButton">1×</button>
+      </div>
+    </section>
+
+    <div class="listen-grid">
+      <section class="transcript-column" aria-label="Transcript chunks">
+        <div class="listen-column-head">
+          <h2>Transcript</h2>
+          <span id="chunkStatus">Loading…</span>
+        </div>
+        <ol class="listen-chunks" id="chunkList"></ol>
+      </section>
+
+      <aside class="stage-column" aria-label="Context for the current passage">
+        <context-stage id="contextStage" heading="Explore this moment"></context-stage>
+      </aside>
+    </div>
+
+    <footer class="page-footer"><span>EVERY PASSAGE HAS A MARGIN</span><span>REAL AUDIO · MAPPED CONTENT <i>✳</i></span></footer>
+  </main>
+
+  <div class="listen-error hidden" id="loadError" role="alert"></div>
+  <audio id="audio" preload="metadata"></audio>
+
+  <script src="components/context-components.js"></script>
+  <script src="listen.js"></script>
+</body>
+</html>

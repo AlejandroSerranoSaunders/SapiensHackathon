@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f3ee">
+  <title>Fieldnotes Studio — Podcast content mapper</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="studio.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../exploratory-audio/index.html" title="Open the listening prototype">
+      <span class="brand-mark">f.</span><span>fieldnotes</span><span class="brand-sub">studio</span>
+    </a>
+    <div class="top-episode" id="topEpisode">Loading episode…</div>
+    <div class="top-actions">
+      <button class="btn" id="openButton" type="button">＋ Add podcast</button>
+      <button class="btn btn-solid" id="exportButton" type="button">Export mapping</button>
+      <button class="icon-button" id="aboutButton" type="button" aria-label="About this tool" title="About this tool">i</button>
+    </div>
+  </header>
+
+  <div class="banner hidden" id="banner"></div>
+
+  <main class="layout">
+    <section class="left-col" aria-label="Episode and transcript">
+      <article class="episode-card">
+        <div class="eyebrow" id="episodeKicker">CONTENT MAPPING</div>
+        <h1 id="episodeTitle">Untitled episode</h1>
+        <p class="episode-summary" id="episodeSummary"></p>
+        <div class="transport">
+          <button class="play-button" id="playButton" type="button" aria-label="Play episode">
+            <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            <svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM15 5h4v14h-4z"/></svg>
+          </button>
+          <div class="time-stack">
+            <span class="time-now" id="timeNow">00:00</span>
+            <span class="time-total" id="timeTotal">00:00</span>
+          </div>
+          <input class="seek" id="seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Seek audio">
+          <button class="rate-button" id="rateButton" type="button" aria-label="Playback speed">1×</button>
+        </div>
+        <div class="episode-meta">
+          <span class="status-dot" id="statusDot"></span>
+          <span id="statusText">Loading…</span>
+          <span class="meta-sep">·</span>
+          <span id="chunkCount">0 chunks</span>
+        </div>
+        <audio id="audio" preload="metadata"></audio>
+      </article>
+
+      <div class="section-head">
+        <h2>Transcript chunks</h2>
+        <span class="section-hint">Click a chunk to jump there and edit its mapping</span>
+      </div>
+      <ol class="transcript" id="transcript" aria-label="Transcript chunks"></ol>
+    </section>
+
+    <aside class="right-col" aria-label="Mapped content">
+      <section class="moment-card">
+        <div class="moment-head">
+          <span class="eyebrow">CURRENT MOMENT</span>
+          <span class="mono" id="momentTime">--:-- – --:--</span>
+        </div>
+        <p class="moment-text" id="momentText">Select a transcript chunk to see and edit which characters, images, and maps belong to it.</p>
+        <div class="moment-foot">
+          <span id="momentCount">0 items mapped</span>
+          <span class="pinned-flag hidden" id="pinnedFlag">EDITING</span>
+        </div>
+      </section>
+
+      <div id="groups" class="groups"></div>
+
+      <button class="add-button" id="addButton" type="button">＋ Map another item to this moment</button>
+
+      <section class="legend">
+        <h3>How mapping works</h3>
+        <p><strong>Auto:</strong> each item is matched from its <code>audio_ts_sec</code> and from names/titles in the transcript. <strong>Manual:</strong> click a card to add or remove it from the selected chunk, then export.</p>
+      </section>
+    </aside>
+  </main>
+
+  <dialog class="modal" id="openDialog">
+    <form method="dialog" class="modal-body" id="loadForm">
+      <div class="modal-head">
+        <div>
+          <div class="eyebrow">ADD PODCAST</div>
+          <h2>Load audio, transcript, and content</h2>
+        </div>
+        <button class="icon-button" type="button" id="closeOpen" aria-label="Close">×</button>
+      </div>
+      <p class="modal-copy">The audio and a timestamped <code>.vtt</code> are required. The content JSON is optional: it supplies characters, images, and maps to map onto transcript chunks.</p>
+      <label class="field">
+        <span>Audio file <b>required</b></span>
+        <input id="audioFile" type="file" accept="audio/*,.mp3,.m4a" required>
+      </label>
+      <label class="field">
+        <span>WebVTT transcript <b>required</b></span>
+        <input id="vttFile" type="file" accept=".vtt,text/vtt" required>
+      </label>
+      <label class="field">
+        <span>Content JSON <em>optional</em></span>
+        <input id="contentFile" type="file" accept=".json,application/json">
+      </label>
+      <p class="form-error hidden" id="loadError"></p>
+      <div class="modal-actions">
+        <button class="btn" type="button" id="cancelOpen">Cancel</button>
+        <button class="btn btn-solid" type="submit">Build mapping</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="modal" id="addDialog">
+    <div class="modal-body">
+      <div class="modal-head">
+        <div>
+          <div class="eyebrow">MAP TO MOMENT</div>
+          <h2>Add an item</h2>
+        </div>
+        <button class="icon-button" type="button" id="closeAdd" aria-label="Close">×</button>
+      </div>
+      <p class="modal-copy" id="addDialogContext"></p>
+      <input class="search" id="entitySearch" type="search" placeholder="Filter characters, images, maps…" aria-label="Filter items">
+      <div class="pick-list" id="pickList"></div>
+    </div>
+  </dialog>
+
+  <dialog class="modal" id="aboutDialog">
+    <div class="modal-body">
+      <div class="modal-head">
+        <div>
+          <div class="eyebrow">ABOUT</div>
+          <h2>Fieldnotes Studio</h2>
+        </div>
+        <button class="icon-button" type="button" id="closeAbout" aria-label="Close">×</button>
+      </div>
+      <p class="modal-copy">A local authoring view for podcast episodes. It turns a WebVTT transcript into readable chunks, maps characters, images, and maps to each chunk, and exports the result as <code>*.episode.json</code> for the player.</p>
+      <p class="modal-copy">Nothing is uploaded. Audio is played from a local file or from <code>podcasts/</code> in this repo.</p>
+      <div class="modal-actions">
+        <button class="btn btn-solid" type="button" id="gotIt">Got it</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="studio.js"></script>
+</body>
+</html>

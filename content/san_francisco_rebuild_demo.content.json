@@ -1,0 +1,270 @@
+{
+  "episode": {
+    "id": "san_francisco_rebuild_demo",
+    "title": "San Francisco Rebuild — 10-minute demo cut",
+    "source_episode": "san_francisco_rebuild",
+    "duration_sec": 603.9,
+    "source_window": {
+      "start": 1507200.0,
+      "end": 2111060.0
+    },
+    "audio": {
+      "mp3": "podcasts/san_francisco_rebuild_demo.mp3",
+      "m4a": "podcasts/san_francisco_rebuild.m4a"
+    },
+    "transcript": {
+      "vtt": "podcasts/san_francisco_rebuild_demo.vtt",
+      "srt": "podcasts/san_francisco_rebuild_demo.srt",
+      "txt": "podcasts/san_francisco_rebuild_demo.txt"
+    },
+    "summary": "Demo excerpt: the graft trials that removed a mayor mid-rebuild, the Symphony as an investment signal, the failed annexation of the Bay Area, and the 1915 fair whose grounds became the Marina.",
+    "asr_corrections": [
+      {
+        "heard": "Abe Roof",
+        "actual": "Abraham 'Abe' Ruef"
+      },
+      {
+        "heard": "Francis Heine",
+        "actual": "Francis J. Heney"
+      },
+      {
+        "heard": "Court Theater",
+        "actual": "Cort Theatre (64 Ellis St)"
+      },
+      {
+        "heard": "Graff trials",
+        "actual": "Graft trials"
+      }
+    ]
+  },
+  "characters": [
+    {
+      "id": "abe-ruef",
+      "name": "Abraham 'Abe' Ruef",
+      "role": "Political boss / attorney",
+      "era": "1864–1936",
+      "bio": "The 'Curly Boss' who built the Union Labor Party around Schmitz, funding his 1901 campaign and writing the platform while holding no office himself. Convicted in the graft trials, sentenced to 14 years, served about four and a half, was disbarred, and died broke.",
+      "why_here": "The window opens on his operation: 'the toll booth for doing business in San Francisco'.",
+      "audio_ts_sec": 0.0,
+      "audio_label": "00:00",
+      "image": {
+        "page": "https://commons.wikimedia.org/wiki/File:Abe_Ruef_1907-08.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Abe_Ruef_1907-08.jpg",
+        "credit": "Unknown",
+        "license": "Public domain"
+      }
+    },
+    {
+      "id": "james-phelan",
+      "name": "James D. Phelan",
+      "role": "Former mayor; graft prosecutor",
+      "era": "1861–1930",
+      "bio": "Wealthy banker and mayor of San Francisco from 1897 to 1902, later a U.S. Senator. Helped organize and fund the prosecution of the Union Labor machine.",
+      "why_here": "Led the coalition that took down the machine mid-rebuild.",
+      "audio_ts_sec": 43.8,
+      "audio_label": "00:43",
+      "image": {
+        "page": "https://commons.wikimedia.org/wiki/File:James_D._Phelan.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/9/91/James_D._Phelan.jpg",
+        "credit": "Unknown",
+        "license": "Public domain"
+      }
+    },
+    {
+      "id": "rudolph-spreckels",
+      "name": "Rudolph Spreckels",
+      "role": "Banker / reform funder",
+      "era": "1875–1958",
+      "bio": "Heir to the Spreckels sugar and utility fortune who put his own money behind the graft investigation and prosecution.",
+      "why_here": "Bankrolled the anti-corruption case.",
+      "audio_ts_sec": 48.8,
+      "audio_label": "00:48",
+      "image": {
+        "page": "https://commons.wikimedia.org/wiki/File:Rudolph_Spreckels_001.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Rudolph_Spreckels_001.jpg",
+        "credit": "George Habenicht",
+        "license": "Public domain"
+      }
+    },
+    {
+      "id": "fremont-older",
+      "name": "Fremont Older",
+      "role": "Newspaper editor",
+      "era": "1856–1935",
+      "bio": "Progressive editor of the San Francisco Bulletin whose reporting and editorials drove public pressure for the graft trials.",
+      "why_here": "The press half of the reform coalition.",
+      "audio_ts_sec": 54.8,
+      "audio_label": "00:54",
+      "image": {
+        "page": "https://commons.wikimedia.org/wiki/File:Fremont_Older_1919.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/0/09/Fremont_Older_1919.jpg",
+        "credit": "Unknown",
+        "license": "Public domain"
+      }
+    },
+    {
+      "id": "francis-heney",
+      "name": "Francis J. Heney",
+      "role": "Special prosecutor",
+      "era": "1859–1937",
+      "bio": "Hard-charging prosecutor brought in from outside to run the graft cases; later famous for the Arizona land-fraud prosecutions, where he was shot in court.",
+      "why_here": "The courtroom antagonist to Schmitz and Ruef.",
+      "audio_ts_sec": 54.8,
+      "audio_label": "00:54",
+      "image": {
+        "page": "https://commons.wikimedia.org/wiki/File:Francis_j_heney.png",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/3/36/Francis_j_heney.png",
+        "credit": "Unknown",
+        "license": "Public domain"
+      }
+    },
+    {
+      "id": "edward-taylor",
+      "name": "Edward Robeson Taylor",
+      "role": "Interim mayor, 1907–1910",
+      "era": "1838–1923",
+      "bio": "Physician, lawyer and poet installed as a clean interim mayor after Schmitz was removed, to stabilize a government mid-scandal.",
+      "why_here": "The caretaker who replaced the convicted mayor.",
+      "audio_ts_sec": 87.8,
+      "audio_label": "01:27",
+      "image": {
+        "page": "https://commons.wikimedia.org/wiki/File:Edward_Robeson_Taylor.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/3/36/Edward_Robeson_Taylor.jpg",
+        "credit": "Isaiah West Taber",
+        "license": "Public domain"
+      }
+    },
+    {
+      "id": "joseph-redding",
+      "name": "Joseph D. Redding",
+      "role": "Lawyer / librettist / symphony founder",
+      "era": "1859–1932",
+      "bio": "Lawyer, opera librettist (Victor Herbert's Natoma), and chess problemist who was instrumental in founding the San Francisco Symphony and hiring its first conductor.",
+      "why_here": "Shows the city buying high culture as an investment signal.",
+      "audio_ts_sec": 265.8,
+      "audio_label": "04:25",
+      "image": {
+        "page": "https://commons.wikimedia.org/wiki/File:Joseph_D._Redding.png",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/4/42/Joseph_D._Redding.png",
+        "credit": "San Francisco Examiner staff artist",
+        "license": "Public domain"
+      }
+    },
+    {
+      "id": "henry-hadley",
+      "name": "Henry Kimball Hadley",
+      "role": "Composer / first SFS conductor",
+      "era": "1871–1937",
+      "bio": "American composer and conductor hired as the San Francisco Symphony's first music director, serving from 1911 to 1915.",
+      "why_here": "Conducted the orchestra five years after the fire.",
+      "audio_ts_sec": 280.8,
+      "audio_label": "04:40",
+      "image": {
+        "page": "https://commons.wikimedia.org/wiki/File:Henry_Hadley,_conductor_of_the_Seattle_Symphony,_1911_(MOHAI_8287).jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Henry_Hadley%2C_conductor_of_the_Seattle_Symphony%2C_1911_%28MOHAI_8287%29.jpg",
+        "credit": "George Prince",
+        "license": "Public domain"
+      }
+    }
+  ],
+  "maps": [
+    {
+      "id": "greater-san-francisco-annexation-map,-1912",
+      "title": "Greater San Francisco annexation map, 1912",
+      "covers": "1912 · the failed land grab",
+      "what_it_shows": "The proposed consolidation of San Francisco with southern Marin, northern San Mateo, and Alameda County (Oakland, Berkeley, Piedmont).",
+      "why_here": "Shows the scale of the ambition that Oakland helped kill.",
+      "source": "Needs sourcing: search David Rumsey for 'Greater San Francisco 1912'; contemporary maps ran in the San Francisco Call and Oakland Tribune.",
+      "url": null,
+      "thumb": null,
+      "license": null,
+      "audio_ts_sec": 311.8,
+      "status": "needs_sourcing"
+    },
+    {
+      "id": "panama-pacific-international-exposition-ground-plan,-1915",
+      "title": "Panama-Pacific International Exposition ground plan, 1915",
+      "covers": "1915 · the victory lap",
+      "what_it_shows": "Pavilion layout along the northern waterfront, including the Tower of Jewels and Palace of Fine Arts.",
+      "why_here": "Overlaying it on today's Marina District is the episode's closing punch.",
+      "source": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Panama-Pacific_International_Exposition_map.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Panama-Pacific_International_Exposition_map.jpg/960px-Panama-Pacific_International_Exposition_map.jpg",
+      "license": "Public domain",
+      "audio_ts_sec": 477.8,
+      "status": "verified"
+    }
+  ],
+  "images": [
+    {
+      "id": "cort-theatre",
+      "title": "Cort Theatre, 64 Ellis Street",
+      "caption": "The Tenderloin house, opened 1911, where the new San Francisco Symphony played its first seasons. Demolished in 1941.",
+      "beat": "1911 · cultural resurrection",
+      "audio_ts_sec": 241.8,
+      "source": "Wikimedia Commons",
+      "image": {
+        "page": "https://commons.wikimedia.org/wiki/File:Cort_Theatre,_Theatre_Magazine,_August_1912.png",
+        "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Cort_Theatre%2C_Theatre_Magazine%2C_August_1912.png/960px-Cort_Theatre%2C_Theatre_Magazine%2C_August_1912.png",
+        "credit": "Theatre Magazine",
+        "license": "Public domain"
+      }
+    },
+    {
+      "id": "sfs-1911",
+      "title": "San Francisco Symphony, 8 December 1911",
+      "caption": "The orchestra at its first concert, five years after the fire.",
+      "beat": "1911 · cultural resurrection",
+      "audio_ts_sec": 253.8,
+      "source": "Wikimedia Commons",
+      "image": {
+        "page": "https://commons.wikimedia.org/wiki/File:San_Francisco_Symphony,_December_8,_1911.png",
+        "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/San_Francisco_Symphony%2C_December_8%2C_1911.png/1280px-San_Francisco_Symphony%2C_December_8%2C_1911.png",
+        "credit": "Unknown",
+        "license": "Public domain"
+      }
+    },
+    {
+      "id": "tower-of-jewels",
+      "title": "Tower of Jewels at night",
+      "caption": "The PPIE's 435-foot tower, covered in cut-glass 'novagems'.",
+      "beat": "1915 · the victory lap",
+      "audio_ts_sec": 477.8,
+      "source": "Wikimedia Commons",
+      "image": {
+        "page": "https://commons.wikimedia.org/wiki/File:Tower_jewels_night.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Tower_jewels_night.jpg",
+        "credit": "Unknown",
+        "license": "Public domain"
+      }
+    },
+    {
+      "id": "palace-of-fine-arts-1915",
+      "title": "Palace of Fine Arts, 1915",
+      "caption": "Postcard of the fair's only major building still standing.",
+      "beat": "1915 → today",
+      "audio_ts_sec": 568.8,
+      "source": "Wikimedia Commons",
+      "image": {
+        "page": "https://commons.wikimedia.org/wiki/File:Palace_of_Fine_Arts_Postcard_from_the_Panama-Pacific_Exposition.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/3/38/Palace_of_Fine_Arts_Postcard_from_the_Panama-Pacific_Exposition.jpg",
+        "credit": "Pacific Novelty Co.",
+        "license": "Public domain"
+      }
+    },
+    {
+      "id": "marina-1989",
+      "title": "Marina District damage, 1989",
+      "caption": "Collapsed buildings the day after Loma Prieta.",
+      "beat": "closing line · the 1989 bill",
+      "audio_ts_sec": 600.3,
+      "source": "Wikimedia Commons",
+      "image": {
+        "page": "https://commons.wikimedia.org/wiki/File:Damage_in_San_Francisco's_Marina_District_the_day_after_the_October_1989_Loma_Prieta_earthquake_struck.jpg",
+        "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Damage_in_San_Francisco%27s_Marina_District_the_day_after_the_October_1989_Loma_Prieta_earthquake_struck.jpg/1280px-Damage_in_San_Francisco%27s_Marina_District_the_day_after_the_October_1989_Loma_Prieta_earthquake_struck.jpg",
+        "credit": "Nancy Wong",
+        "license": "CC BY-SA 3.0 — attribution required"
+      }
+    }
+  ]
+}
