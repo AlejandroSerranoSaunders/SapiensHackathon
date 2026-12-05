@@ -1,0 +1,269 @@
+{
+  "episode": {
+    "id": "denim_demo",
+    "title": "The History and Science of Denim — 10-minute demo cut",
+    "source_episode": "denim",
+    "duration_sec": 580.7,
+    "source_window": {
+      "start": 133.58,
+      "end": 714.3
+    },
+    "audio": {
+      "mp3": "podcasts/denim_demo.mp3"
+    },
+    "transcript": {
+      "vtt": "podcasts/denim_demo.vtt"
+    },
+    "summary": "Where 'jeans' and 'denim' come from, how Levi Strauss and Jacob Davis patented the riveted work pant in 1873, and how the garment travelled from gold-rush San Francisco to James Dean and a $200 pair of pre-ripped jeans in the East Village.",
+    "asr_corrections": [
+      {
+        "heard": "Inard",
+        "actual": "Eynard"
+      },
+      {
+        "heard": "Nimes",
+        "actual": "Nîmes"
+      },
+      {
+        "heard": "Massena",
+        "actual": "André Masséna"
+      },
+      {
+        "heard": "Junior",
+        "actual": "New York"
+      }
+    ]
+  },
+  "characters": [
+    {
+      "id": "andre-massena",
+      "name": "André Masséna",
+      "role": "Napoleonic marshal",
+      "era": "1758–1817",
+      "bio": "One of Napoleon's most trusted commanders, nicknamed 'the dear child of victory'. In 1800 he held Genoa through a two-month Austrian siege that starved the city before he marched his army out under terms.",
+      "why_here": "Named at 02:48 — his troops needed uniforms, the demand that put indigo-dyed Genoese cloth on soldiers' legs.",
+      "audio_ts_sec": 35.3,
+      "image": {
+        "page": "https://commons.wikimedia.org/wiki/File:Andr%C3%A9_Mass%C3%A9na_%28Hersent%29.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Andr%C3%A9_Mass%C3%A9na_%28Hersent%29.jpg",
+        "credit": "Louis Hersent",
+        "license": "Public domain"
+      },
+      "audio_label": "00:35"
+    },
+    {
+      "id": "jean-gabriel-eynard",
+      "name": "Jean-Gabriel Eynard",
+      "role": "Swiss banker in Genoa",
+      "era": "1775–1863",
+      "bio": "A Genevan banker based in Genoa who made a fortune financing the Napoleonic wars, later a backer of Greek independence and an early daguerreotype photographer. In 1800 he was tasked with clothing Masséna's troops, and the indigo cloth he bought became the 'bleu de Gênes' behind the word jeans.",
+      "why_here": "Heard as 'Inard' at 02:44 — the Swiss banker who outfits Masséna's army.",
+      "audio_ts_sec": 31.2,
+      "image": {
+        "page": "https://commons.wikimedia.org/wiki/File:Jean-Gabriel_Eynard_c_1850.png",
+        "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Jean-Gabriel_Eynard_c_1850.png/960px-Jean-Gabriel_Eynard_c_1850.png",
+        "credit": "Unknown",
+        "license": "Public domain"
+      },
+      "audio_label": "00:31"
+    },
+    {
+      "id": "levi-strauss",
+      "name": "Levi Strauss",
+      "role": "Dry goods merchant, Levi Strauss & Co.",
+      "era": "1829–1902",
+      "bio": "Born Löb Strauß in Buttenheim, Bavaria, he joined his brothers' dry goods firm in New York before sailing for San Francisco in 1853, at the height of the gold rush. His wholesale house supplied canvas, denim and hardware to tailors and miners; in 1873 he bankrolled Jacob Davis's rivet patent and the two became partners.",
+      "why_here": "At 05:00 — he leaves Germany, and by 1853 is selling textiles in a San Francisco the gold rush has turned upside down.",
+      "audio_ts_sec": 167.3,
+      "image": {
+        "page": "https://commons.wikimedia.org/wiki/File:Levi_Strauss_1.jpg",
+        "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Levi_Strauss_1.jpg/960px-Levi_Strauss_1.jpg",
+        "credit": "Unknown",
+        "license": "Public domain"
+      },
+      "audio_label": "02:47"
+    },
+    {
+      "id": "jacob-davis",
+      "name": "Jacob W. Davis",
+      "role": "Tailor, co-inventor of the riveted jean",
+      "era": "1831–1908",
+      "bio": "Born Jacob Youphes in Riga, he emigrated in 1854 and became a tailor in Reno, Nevada. Around 1870 he began hammering copper rivets into pocket corners and fly seams to stop them tearing; unable to afford the patent fee, he took the idea to his fabric supplier, Levi Strauss. US Patent 139,121 was granted on 20 May 1873.",
+      "why_here": "Called 'the true mechanical genius' at 05:59 — the rivet is his idea, and 1873 is the date the hosts call the birth of the modern jean.",
+      "audio_ts_sec": 226.3,
+      "image": {
+        "page": "https://commons.wikimedia.org/wiki/File:Jacob_W._Davis.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Jacob_W._Davis.jpg",
+        "credit": "Unknown",
+        "license": "Public domain"
+      },
+      "audio_label": "03:46"
+    },
+    {
+      "id": "james-dean",
+      "name": "James Dean",
+      "role": "Actor",
+      "era": "1931–1955",
+      "bio": "Star of East of Eden and Rebel Without a Cause (1955), where his jeans-and-white-T-shirt Jim Stark turned denim into the uniform of teenage defiance. He died in a car crash in September 1955, aged 24, a month before the film opened.",
+      "why_here": "At 07:58 — the hosts credit him, and Rebel Without a Cause, with moving jeans from workwear to youth rebellion.",
+      "audio_ts_sec": 344.4,
+      "image": {
+        "page": "https://commons.wikimedia.org/wiki/File:James_Dean_in_Rebel_Without_a_Cause_%28HQ%29.jpg",
+        "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/James_Dean_in_Rebel_Without_a_Cause_%28HQ%29.jpg/960px-James_Dean_in_Rebel_Without_a_Cause_%28HQ%29.jpg",
+        "credit": "In-house publicity still",
+        "license": "Public domain"
+      },
+      "audio_label": "05:44"
+    },
+    {
+      "id": "steve-jobs",
+      "name": "Steve Jobs",
+      "role": "Apple co-founder",
+      "era": "1955–2011",
+      "bio": "Apple's co-founder and long-serving CEO, famous for the uniform of a black turtleneck and Levi's 501s. The episode cites him as the point where denim became the dress code of the billionaire everyman.",
+      "why_here": "At 11:09 — named with Richard Branson as proof jeans had reached the top of the corporate ladder.",
+      "audio_ts_sec": 536.0,
+      "image": {
+        "page": "https://commons.wikimedia.org/wiki/File:Steve_Jobs_Headshot_2010-CROP.jpg",
+        "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Steve_Jobs_Headshot_2010-CROP.jpg/960px-Steve_Jobs_Headshot_2010-CROP.jpg",
+        "credit": "Matthew Yohe",
+        "license": "CC BY-SA 3.0"
+      },
+      "audio_label": "08:56"
+    },
+    {
+      "id": "richard-branson",
+      "name": "Richard Branson",
+      "role": "Virgin Group founder",
+      "era": "born 1950",
+      "bio": "British entrepreneur who built Virgin from a record shop into an airline and hundreds of companies. He has long used open-neck shirts and jeans as a deliberate counterpoint to corporate formality.",
+      "why_here": "At 11:09 — paired with Steve Jobs as the billionaire-in-jeans archetype.",
+      "audio_ts_sec": 536.0,
+      "image": {
+        "page": "https://commons.wikimedia.org/wiki/File:Richard_Branson_March_2015.jpg",
+        "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Richard_Branson_March_2015.jpg/960px-Richard_Branson_March_2015.jpg",
+        "credit": "Chatham House",
+        "license": "CC BY 2.0"
+      },
+      "audio_label": "08:56"
+    }
+  ],
+  "maps": [
+    {
+      "id": "genoa-1800",
+      "title": "Genoa, 1800 — the port that named the cloth",
+      "covers": "1500s–1800 · where 'jeans' comes from",
+      "what_it_shows": "The walled port city and its harbour at the end of the Republic of Genoa's independence, mapped by Bardi.",
+      "why_here": "The episode traces 'jeans' to Genoa's indigo-dyed cloth — 'bleu de Gênes' — sold to soldiers and sailors.",
+      "source": "Bardi / Geographicus, via Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:1800_Bardi_Map_of_Genoa_%28Genova%29%2C_Italy_-_Geographicus_-_Genoa-bardi-1800.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/1800_Bardi_Map_of_Genoa_%28Genova%29%2C_Italy_-_Geographicus_-_Genoa-bardi-1800.jpg/960px-1800_Bardi_Map_of_Genoa_%28Genova%29%2C_Italy_-_Geographicus_-_Genoa-bardi-1800.jpg",
+      "license": "Public domain",
+      "audio_ts_sec": 24.8,
+      "audio_label": "00:24"
+    },
+    {
+      "id": "nimes-plan",
+      "title": "Nîmes, France — the city behind 'denim'",
+      "covers": "1500s · where 'denim' comes from",
+      "what_it_shows": "An engraved plan of the walled city and fort of Nîmes in the Languedoc, from the Bibliothèque nationale de France.",
+      "why_here": "'De Nîmes' — the serge woven there — is the other half of the word.",
+      "source": "Bibliothèque nationale de France, via Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Plan_de_la_ville_et_du_fort_de_Nimes_-_btv1b530252812_%281_of_2%29.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Plan_de_la_ville_et_du_fort_de_Nimes_-_btv1b530252812_%281_of_2%29.jpg/960px-Plan_de_la_ville_et_du_fort_de_Nimes_-_btv1b530252812_%281_of_2%29.jpg",
+      "license": "Public domain",
+      "audio_ts_sec": 24.8,
+      "audio_label": "00:24"
+    },
+    {
+      "id": "san-francisco-1853",
+      "title": "San Francisco, 1853",
+      "covers": "1853 · the gold-rush market",
+      "what_it_shows": "The young city and its bay, three years after statehood, already dense along the waterfront.",
+      "why_here": "The year Strauss arrives — the episode describes a quiet settlement turning into a booming metropolis almost overnight.",
+      "source": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:San_Francisco_-_1853_-_001.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/San_Francisco_-_1853_-_001.jpg/960px-San_Francisco_-_1853_-_001.jpg",
+      "license": "Public domain",
+      "audio_ts_sec": 175.7,
+      "audio_label": "02:55"
+    }
+  ],
+  "images": [
+    {
+      "id": "rivet-patent",
+      "title": "The rivet patent, 20 May 1873",
+      "beat": "1873 · the birth of the modern jean",
+      "caption": "US Patent 139,121, filed by Jacob W. Davis and Levi Strauss for 'improvement in fastening pocket-openings' — the copper rivet at the corner of the pocket.",
+      "source": "US Patent Office, via Wikimedia Commons",
+      "audio_ts_sec": 285.7,
+      "image": {
+        "page": "https://commons.wikimedia.org/wiki/File:US139121.png",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/8/82/US139121.png",
+        "credit": "US Patent Office",
+        "license": "Public domain"
+      },
+      "audio_label": "04:45"
+    },
+    {
+      "id": "copper-riveted-jeans",
+      "title": "Copper-riveted waist overalls",
+      "beat": "1870s · the object itself",
+      "caption": "A surviving early pair: heavy denim, riveted pocket corners, button fly. The garment the patent describes, before anyone called it a jean.",
+      "source": "Jim Griffin, via Wikimedia Commons",
+      "audio_ts_sec": 292.5,
+      "image": {
+        "page": "https://commons.wikimedia.org/wiki/File:Copper-Riveted_Blue_Jeans_--_after_1873_%2853745883086%29.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/f/f4/Copper-Riveted_Blue_Jeans_--_after_1873_%2853745883086%29.jpg",
+        "credit": "Jim Griffin",
+        "license": "CC0"
+      },
+      "audio_label": "04:52"
+    },
+    {
+      "id": "levis-501",
+      "title": "Levi's 501",
+      "beat": "20th century · the standard",
+      "caption": "Levi's still called these 'waist overalls' in its catalogues into the 1960s; the lot number 501, assigned in 1890, is the name that stuck.",
+      "source": "Köttbulleledaren, via Wikimedia Commons",
+      "audio_ts_sec": 310.4,
+      "image": {
+        "page": "https://commons.wikimedia.org/wiki/File:Levi%27s_501.jpg",
+        "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Levi%27s_501.jpg/960px-Levi%27s_501.jpg",
+        "credit": "Köttbulleledaren",
+        "license": "CC BY-SA 4.0"
+      },
+      "audio_label": "05:10"
+    },
+    {
+      "id": "james-dean-rebel",
+      "title": "James Dean, Rebel Without a Cause (1955)",
+      "beat": "1955 · workwear becomes rebellion",
+      "caption": "The publicity still that fixed the image: jeans, white T-shirt, leather jacket. After the film, denim read as defiance rather than labour.",
+      "source": "In-house publicity still, via Wikimedia Commons",
+      "audio_ts_sec": 344.4,
+      "image": {
+        "page": "https://commons.wikimedia.org/wiki/File:James_Dean_in_Rebel_Without_a_Cause_%28HQ%29.jpg",
+        "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/James_Dean_in_Rebel_Without_a_Cause_%28HQ%29.jpg/960px-James_Dean_in_Rebel_Without_a_Cause_%28HQ%29.jpg",
+        "credit": "Warner Bros. publicity",
+        "license": "Public domain"
+      },
+      "audio_label": "05:44"
+    },
+    {
+      "id": "the-world-east-village",
+      "title": "The World, East Village",
+      "beat": "1980s · the East Village moment",
+      "caption": "An East Village club of the early 1980s — the downtown scene where a boutique called Limbo was selling deliberately destroyed jeans for $200.",
+      "source": "Kcboling, via Wikimedia Commons",
+      "audio_ts_sec": 463.0,
+      "image": {
+        "page": "https://commons.wikimedia.org/wiki/File:The-World-Nightclub-East-Village-NYC.jpg",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/0/01/The-World-Nightclub-East-Village-NYC.jpg",
+        "credit": "Kcboling",
+        "license": "Public domain"
+      },
+      "audio_label": "07:43"
+    }
+  ]
+}
