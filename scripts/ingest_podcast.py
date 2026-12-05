@@ -524,6 +524,14 @@ def main() -> None:
 
     data, warnings = ingest(content_path, args.vtt, args.audio, args.target_chunk_sec)
     out_path = args.out or content_path.with_name(content_path.name.replace(".content.json", ".episode.json"))
+    if out_path.exists():
+        # build_toc.py patches a `toc` block into this file; keep it across re-runs.
+        try:
+            previous = json.loads(out_path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            previous = {}
+        if isinstance(previous, dict) and "toc" in previous:
+            data["toc"] = previous["toc"]
     out_path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
     if not args.quiet:

@@ -134,7 +134,7 @@ entity is mapped to a chunk when either:
 ## 4. Review and correct
 
 ```sh
-python3 scripts/serve.sh          # http://127.0.0.1:8000/studio/
+sh scripts/serve.sh          # http://127.0.0.1:8000/studio/
 ```
 
 In Studio:
@@ -192,5 +192,6 @@ the generated output — re-running the script rewrites both files.
 - `.m4a` source audio is git-ignored. Ship the `.mp3` for browser playback.
 - If the content JSON lists `.srt` / `.txt` files that don't exist, ingest warns
   but still builds. Remove those keys if you don't plan to add them.
-- Re-running ingest overwrites the generated `.episode.json`. Manual edits made
-  in Studio should be exported and committed if you want them preserved.
+- Re-running ingest overwrites the generated `.episode.json` but keeps its `toc`
+  block. Manual edits made in Studio should be exported and committed if you
+  want them preserved.
