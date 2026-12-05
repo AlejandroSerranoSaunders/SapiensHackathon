@@ -7,12 +7,34 @@ Everything runs locally; no files leave the machine.
 ```
 content/    <id>.content.json   source-of-truth metadata (people, images, maps)
             <id>.episode.json   generated chunks + mappings (what the apps read)
+            <id>.toc.json       table of contents, defined as chunk ranges
 podcasts/   <id>.mp3            audio for playback
             <id>.vtt            timestamped transcript
 scripts/    ingest_podcast.py   builds <id>.episode.json from the three inputs
+            build_toc.py        fills timings into <id>.toc.json, patches the episode
             serve.sh            local static server
 studio/     index.html          review/edit mappings in the browser
 ```
+
+## 0. Get a transcript (if you don't have a VTT)
+
+The pipeline starts from an `.mp3` plus a `.vtt`. If you only have audio,
+transcribe it locally with whisper.cpp — no API key, roughly 15–20× realtime on
+Apple silicon:
+
+```sh
+ffmpeg -i source.m4a -ac 1 -ar 16000 /tmp/episode.wav
+whisper-cli -m ~/.cache/whisper.cpp/ggml-large-v3-turbo.bin \
+  -f /tmp/episode.wav -l en -t 8 -sow -ml 70 -oj -ovtt -of /tmp/episode
+```
+
+`-ovtt` writes a usable transcript directly. `-oj` writes word-level offsets if
+you want to rebuild the cues yourself — worth it when you care about caption
+line length (two lines of ≤42 characters, ≤7 s per cue, split on sentences).
+
+Convert `.m4a` to WAV first; `whisper-cli` is unreliable on compressed input.
+Leave misheard words in the audio and record them under `asr_corrections`
+instead of editing the transcript by hand.
 
 ## 1. Add the files
 
@@ -129,6 +151,41 @@ pin so the highlight tracks the audio again.
 Uploaded files work too: **Add podcast** accepts a local audio file, `.vtt`,
 and optional content JSON and runs the same chunking/mapping in the browser.
 That path is for quick checks — the Python build is what you commit.
+
+## 5. Add a table of contents
+
+Chunks are a flat grid; a TOC groups them into parts and sections without
+inventing new timestamps.
+
+```sh
+python3 scripts/build_toc.py content/my_episode.toc.json
+```
+
+The input holds only titles, summaries and chunk ranges:
+
+```json
+{
+  "episode_id": "my_episode",
+  "parts": [
+    {
+      "id": "origins",
+      "title": "Part I — Origins",
+      "sections": [
+        { "id": "genoa", "title": "Genoa", "summary": "…",
+          "chunk_start": 0, "chunk_end": 1 }
+      ]
+    }
+  ]
+}
+```
+
+The script fills in `start_sec`, `end_sec`, `chunk_ids`, `cue_range` and the
+cards whose `audio_ts_sec` falls inside each section, then patches a compact
+`toc` block into `<id>.episode.json`.
+
+Because a section is a range of chunk indices, sections tile the episode exactly
+once and cannot drift from the cue timing. Edit titles in `<id>.toc.json`, not in
+the generated output — re-running the script rewrites both files.
 
 ## Notes
 
