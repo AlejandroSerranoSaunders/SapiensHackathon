@@ -11,11 +11,17 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="accessibility.css">
   <link rel="stylesheet" href="artifact-styles.css">
+  <style>
+    .demo-link{border:1px solid #dddcd4;border-radius:999px;padding:6px 10px;color:#6f786a;font:500 8.5px var(--mono);letter-spacing:1px;text-decoration:none;white-space:nowrap}
+    .demo-link:hover{border-color:#b9b7ab;color:var(--ink)}
+    @media(max-width:600px){.demo-link{font-size:7px;padding:5px 7px}}
+  </style>
 </head>
 <body>
   <header class="topbar">
     <a class="brand" href="#" aria-label="Fieldnotes home"><span class="brand-mark">f.</span><span>fieldnotes</span></a>
     <div class="top-context"><span class="live-dot"></span> AN EXPLORATORY PROTOTYPE</div>
+    <a class="demo-link" href="episode.html">San Francisco demo ↗</a>
     <button class="icon-button" id="aboutButton" aria-label="About this prototype" title="About this prototype">i</button>
   </header>
 

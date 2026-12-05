@@ -1,0 +1,14 @@
+# macOS
+.DS_Store
+
+# Large source audio; ship the .mp3 for browser playback.
+podcasts/*.m4a
+podcasts/*.wav
+podcasts/*.aiff
+
+# Local logs
+*.log
+
+# Python
+__pycache__/
+*.pyc
