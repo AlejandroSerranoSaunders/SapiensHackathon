@@ -9,10 +9,22 @@ Audio Companion is a synchronized visual layer for long-form audio. The product 
 | Root app | Next.js product app for the listening room. |
 | `exploratory-audio/` | Static listening prototype (illustrative Hannibal episode). |
 | `studio/` | Local review/edit view for podcast-to-content mappings. |
-| `content/` | Episode metadata (`*.content.json`) and generated mappings (`*.episode.json`). |
+| `content/` | Episode metadata (`*.content.json`), generated mappings (`*.episode.json`), and tables of contents (`*.toc.json`). |
 | `podcasts/` | Episode audio and timestamped transcripts. |
 | `scripts/ingest_podcast.py` | Builds transcript chunks and maps characters/images/maps onto them. |
+| `scripts/build_toc.py` | Groups those chunks into a hierarchical table of contents. |
 | `scripts/serve.sh` | Serves the static apps locally. |
+
+## How an episode is built
+
+| Step | Tool | In → out |
+| --- | --- | --- |
+| Transcribe | `whisper-cli` (whisper.cpp, `ggml-large-v3-turbo`) | mp3 → word-level timestamps + `.vtt` |
+| Chunk | `scripts/ingest_podcast.py` | `.vtt` → ~30 s chunks, entity links |
+| TOC | `scripts/build_toc.py` | chunk ranges → parts / sections |
+| Cards | Wikimedia Commons API | people, maps, images with `audio_ts_sec` |
+
+Every step refers to the same chunk ids, so captions, TOC sections and highlight cards stay in sync. Transcription runs locally: no API key, no per-minute cost, nothing leaves the machine. Full instructions in [`docs/CONTENT_PIPELINE.md`](docs/CONTENT_PIPELINE.md).
 
 ## Run the product app
 
@@ -83,3 +95,7 @@ python3 scripts/serve.sh
 - Prototype: <http://127.0.0.1:8000/exploratory-audio/>
 
 To add another podcast, follow [`docs/CONTENT_PIPELINE.md`](docs/CONTENT_PIPELINE.md).
+
+## Research chat
+
+Open an episode and expand Research chat. Each question sends the episode title, current transcript cue, and recent conversation to the server. Set `OPENAI_API_KEY` in `.env.local`. `RESEARCH_MODEL` defaults to `gpt-4.1-mini`. Questions use OpenAI web search and may incur API charges.
