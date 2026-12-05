@@ -1,0 +1,14 @@
+:focus-visible{outline:2px solid #526b53;outline-offset:3px}
+.city:focus{outline:none}
+.city:focus-visible circle{stroke:#385341;stroke-width:3;filter:drop-shadow(0 0 2px #f8f6ed)}
+.branch-prompts{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.branch-prompt{border:1px solid #d9d9ce;background:#f2f1e9;border-radius:14px;padding:7px 9px;color:#606b5c;font:10px var(--sans);cursor:pointer}
+.branch-prompt:hover{background:#e8ece2;border-color:#c4cdbd}
+.branch-form{display:grid;gap:8px;margin-top:13px}
+.branch-form input{width:100%;border:1px solid #d7d7cb;background:#fffef9;border-radius:5px;padding:10px 11px;color:#343a32;font:12px var(--sans)}
+.branch-form input:focus{outline:2px solid #81917a;outline-offset:1px}
+.branch-form .branch-prompt{justify-self:start;border-radius:5px;background:#e9eee4}
+.scene-dot:focus-visible,.map-controls button:focus-visible,.icon-button:focus-visible{outline-offset:2px}
+.map-credit,.time-label,.page-footer{color:#797c72}
+@media(max-width:600px){.map-credit{font-size:7px}.city circle{r:16}.city text{font-size:9px}.branch-prompt{font-size:11px;padding:8px 10px}}
+@media(prefers-reduced-motion:reduce){.marker-halo{animation:none}}

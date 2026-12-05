@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f3ee">
+  <title>Fieldnotes — Audio, made visible</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="accessibility.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Fieldnotes home"><span class="brand-mark">f.</span><span>fieldnotes</span></a>
+    <div class="top-context"><span class="live-dot"></span> AN EXPLORATORY PROTOTYPE</div>
+    <button class="icon-button" id="aboutButton" aria-label="About this prototype" title="About this prototype">i</button>
+  </header>
+
+  <main class="app-shell">
+    <section class="episode-intro">
+      <div class="eyebrow"><span class="eyebrow-line"></span> THE AUDIO ATLAS <span class="issue">NO. 01</span></div>
+      <h1>Hear the story.<br><em>See where it goes.</em></h1>
+      <p class="intro-copy">An audio episode, with a visual thread that moves alongside it. Tap anything that catches your attention to follow it further.</p>
+    </section>
+
+    <section class="player-card" aria-label="Episode player">
+      <div class="player-heading">
+        <div class="episode-art" aria-hidden="true"><div class="art-sun"></div><div class="art-hill art-hill-back"></div><div class="art-hill art-hill-front"></div><span>THE<br>LONG<br>WAY<br>HOME</span></div>
+        <div class="episode-meta"><div class="eyebrow small">HISTORY · 18 MIN</div><h2>Across the Alps</h2><p>How Hannibal brought Rome to its knees</p><div class="host-line"><span class="host-avatar">M</span> A Fieldnotes original <span class="host-sep">·</span> 3 chapters</div></div>
+        <button class="queue-button" id="chapterButton" aria-label="Show episode chapters" title="Episode chapters">☷</button>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-track" id="progressTrack" role="slider" tabindex="0" aria-label="Episode progress" aria-valuemin="0" aria-valuemax="1060" aria-valuenow="0"><div class="progress-fill" id="progressFill"></div><div class="progress-thumb" id="progressThumb"></div><div class="chapter-tick" style="left:36%"></div><div class="chapter-tick" style="left:68%"></div></div>
+        <div class="time-row"><span id="currentTime">00:00</span><span class="time-label">VISUALS FOLLOW THE STORY</span><span id="duration">17:40</span></div>
+      </div>
+
+      <div class="transport">
+        <button class="text-control" id="backButton" aria-label="Back 15 seconds">↶ <span>15</span></button>
+        <button class="play-button" id="playButton" aria-label="Play episode"><svg class="play-icon" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg><svg class="pause-icon" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM15 5h4v14h-4z"/></svg></button>
+        <button class="text-control" id="forwardButton" aria-label="Forward 15 seconds">↷ <span>15</span></button>
+        <span class="playing-label" id="playingLabel">READY WHEN YOU ARE</span>
+        <button class="speed-button" id="speedButton">1×</button>
+      </div>
+    </section>
+
+    <section class="visual-section" aria-label="Episode visual">
+      <div class="visual-topline"><div class="visual-label"><span class="visual-indicator"></span><span id="visualMode">FOLLOWING THE EPISODE</span></div><button class="transcript-toggle" id="transcriptButton">TRANSCRIPT <span>＋</span></button></div>
+      <div class="canvas" id="canvas">
+        <div class="canvas-grain"></div>
+        <div class="map-label map-label-north">G A L L I A</div><div class="map-label map-label-south">I T A L I A</div>
+        <svg class="route-map" viewBox="0 0 900 490" role="img" aria-label="Illustrated map of Hannibal's route across the Alps">
+          <defs><pattern id="water" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M0 8 Q2 5 5 8 T10 8" fill="none" stroke="#cad8d4" stroke-width=".7" opacity=".55"/></pattern><filter id="soft"><feGaussianBlur stdDeviation="3"/></filter></defs>
+          <path class="sea" d="M0 270 Q102 242 162 277 Q223 304 239 365 Q266 421 227 490H0z"/><path d="M0 270 Q102 242 162 277 Q223 304 239 365 Q266 421 227 490H0z" fill="url(#water)"/>
+          <path class="land" d="M0 0h900v490H227q39-69 12-125t-77-88q-61-35-162-7z"/>
+          <path class="coast" d="M0 270 Q102 242 162 277 Q223 304 239 365 Q266 421 227 490"/>
+          <path class="river" d="M220 60q24 62 7 119t23 118q34 46 7 105t-10 88"/><path class="river" d="M520 36q-32 83-6 134t-20 119q-35 62 11 132t-2 69"/>
+          <g class="mountains" aria-label="Alps mountain range"><path d="m210 279 44-63 18 34 39-92 22 48 41-70 23 41 37-86 28 67 44-29 38 78 36-42 39 63 46-18 46 73"/><path d="m254 216 11 34 18-9m49-83 15 33 17-7m45-75 15 33 15-6m46 5 12 28 16-7m47 18 12 28 18-8m57 2 16 31 16-9"/></g>
+          <g class="contours"><path d="M224 250q54-49 111-18t94-34q54-45 109-9t91-23q52-37 106-1"/><path d="M235 263q48-37 99-13t98-31q55-40 102-5t91-22q50-33 98 0"/></g>
+          <path class="route-glow" id="routeGlow" d="M115 262 C172 247 207 236 250 220 S340 183 391 194 S470 216 519 194 S611 148 657 159 S723 193 774 165"/>
+          <path class="route-line" id="routeLine" d="M115 262 C172 247 207 236 250 220 S340 183 391 194 S470 216 519 194 S611 148 657 159 S723 193 774 165"/>
+          <g class="route-nodes"><circle cx="115" cy="262" r="5"/><circle cx="250" cy="220" r="4"/><circle cx="391" cy="194" r="4"/><circle cx="519" cy="194" r="4"/><circle cx="657" cy="159" r="4"/><circle cx="774" cy="165" r="5"/></g>
+          <g id="activeMarker" class="active-marker" transform="translate(115 262)"><circle class="marker-halo" r="18"/><circle class="marker-core" r="6"/></g>
+          <g class="city city-start" tabindex="0" role="button" data-explore="Why did Hannibal start in Iberia?" aria-label="Explore Carthago Nova"><circle cx="115" cy="262" r="13"/><text x="115" y="291">CARTHAGO NOVA</text></g>
+          <g class="city city-crossing" tabindex="0" role="button" data-explore="What made crossing the Alps so difficult?" aria-label="Explore the Alpine crossing"><circle cx="519" cy="194" r="13"/><text x="519" y="224">THE ALPS</text></g>
+          <g class="city city-end" tabindex="0" role="button" data-explore="Why was the Battle of Cannae such a turning point?" aria-label="Explore Cannae"><circle cx="774" cy="165" r="13"/><text x="774" y="194">CANNAE</text></g>
+          <g class="map-annotation"><path d="M424 166v-36h64"/><text x="492" y="128">2,500 m</text><text class="annotation-sub" x="492" y="143">THE HIGH PASSES</text></g>
+        </svg>
+        <div class="scene-caption"><div class="caption-index" id="captionIndex">01 <span>/ 03</span></div><div><div class="caption-kicker" id="captionKicker">THE DEPARTURE · 218 BCE</div><h3 id="captionTitle">A route Rome didn't expect.</h3><p id="captionText">From the coast of Iberia, Hannibal turns north — taking the long road toward Italy.</p></div></div>
+        <div class="map-controls"><button id="zoomOut" aria-label="Zoom out">−</button><span id="zoomLevel">100%</span><button id="zoomIn" aria-label="Zoom in">＋</button><span class="control-divider"></span><button id="resetMap" aria-label="Reset map position">⤢</button></div>
+        <div class="map-credit">ILLUSTRATIVE MAP <span>·</span> NOT TO SCALE</div>
+        <div class="explore-nudge" id="exploreNudge"><span class="nudge-sparkle">✳</span> Tap a place to explore it <span class="nudge-arrow">↗</span></div>
+        <div class="branch-card hidden" id="branchCard"><div class="branch-tag"><span>✳</span> A CLOSER LOOK</div><button class="branch-close" id="branchClose" aria-label="Close exploration">×</button><div class="branch-content" id="branchContent"></div><button class="return-button" id="returnButton"><span>←</span> Return to episode <span class="return-hint">RESUME AT <b id="returnTime">00:00</b></span></button></div>
+      </div>
+      <div class="visual-footer"><div class="scene-progress"><span class="scene-progress-fill" id="sceneProgressFill"></span></div><div class="scene-footer-left"><span id="momentTime">00:00 — 06:20</span><span class="footer-sep">·</span><span id="momentName">THE DEPARTURE</span></div><div class="scene-dots"><button class="scene-dot active" aria-label="Departure visual" data-scene="0"></button><button class="scene-dot" aria-label="Alpine crossing visual" data-scene="1"></button><button class="scene-dot" aria-label="Cannae visual" data-scene="2"></button></div></div>
+    </section>
+
+    <section class="transcript-panel hidden" id="transcriptPanel"><div class="transcript-head"><span>NOW PLAYING</span><button id="closeTranscript" aria-label="Close transcript">×</button></div><p class="transcript-past">For fifteen days they climbed. Through rain, snow, and narrow mountain passes, the army pressed on.</p><p class="transcript-current" id="transcriptCurrent">From the coast of Iberia, Hannibal turns north — taking the long road toward Italy.</p><p class="transcript-future">The Romans expected him to arrive by sea. They never imagined he would come over the mountains.</p></section>
+    <section class="chapters hidden" id="chapters"><div><span>00:00</span><button data-seek="0">The departure</button></div><div><span>06:20</span><button data-seek="382">The crossing</button></div><div><span>12:00</span><button data-seek="720">The double envelopment</button></div></section>
+    <footer class="page-footer"><span>MADE FOR THE IN-BETWEEN MOMENTS</span><span>AN INTERACTION STUDY <i>✳</i></span></footer>
+  </main>
+
+  <div class="toast hidden" id="toast" role="status"></div>
+  <dialog id="aboutDialog"><button class="dialog-close" id="closeAbout" aria-label="Close">×</button><div class="eyebrow small">A NOTE ON THIS DEMO</div><h2>A small experiment<br>in listening differently.</h2><p>This is an exploratory interaction prototype. The episode, visuals, timings, and example responses are simulated and prewritten. Nothing here represents a final product design.</p><button class="dialog-action" id="gotIt">Got it <span>↗</span></button></dialog>
+  <script src="app.js"></script>
+</body>
+</html>
