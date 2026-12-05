@@ -14,9 +14,7 @@
       "m4a": "podcasts/san_francisco_rebuild.m4a"
     },
     "transcript": {
-      "vtt": "podcasts/san_francisco_rebuild_demo.vtt",
-      "srt": "podcasts/san_francisco_rebuild_demo.srt",
-      "txt": "podcasts/san_francisco_rebuild_demo.txt"
+      "vtt": "podcasts/san_francisco_rebuild_demo.vtt"
     },
     "summary": "Demo excerpt: the graft trials that removed a mayor mid-rebuild, the Symphony as an investment signal, the failed annexation of the Bay Area, and the 1915 fair whose grounds became the Marina.",
     "asr_corrections": [
