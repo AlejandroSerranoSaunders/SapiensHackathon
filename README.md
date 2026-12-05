@@ -90,3 +90,7 @@ python3 scripts/serve.sh
 - Prototype: <http://127.0.0.1:8000/exploratory-audio/>
 
 To add another podcast, follow [`docs/CONTENT_PIPELINE.md`](docs/CONTENT_PIPELINE.md).
+
+## Research chat
+
+Open an episode and expand Research chat. Each question sends the episode title, current transcript cue, and recent conversation to the server. Set `OPENAI_API_KEY` in `.env.local`. `RESEARCH_MODEL` defaults to `gpt-4.1-mini`. Questions use OpenAI web search and may incur API charges.
