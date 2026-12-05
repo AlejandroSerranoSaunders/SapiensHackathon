@@ -1,0 +1,89 @@
+/* Scene artwork lives in a shared frame; the caption stays below it. */
+.canvas {
+  height: clamp(340px, 47vw, 424px);
+  overflow: hidden;
+  background: #e8e6d9;
+}
+
+.map-artifact,
+.artifact-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  z-index: 2;
+}
+
+.artifact-stage {
+  display: block;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 50% 35%, #f4f0e4 0, #ebe7d9 58%, #dfddcf 100%);
+}
+
+.artifact-stage::before,
+.artifact-stage::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+
+.artifact-stage::before {
+  inset: 18px;
+  border: 1px solid #b9b7a74d;
+  border-radius: 5px;
+}
+
+.artifact-stage::after {
+  inset: 0;
+  opacity: .34;
+  background: repeating-linear-gradient(0deg, transparent 0 31px, #989b8650 32px, transparent 33px 64px);
+  mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+}
+
+.artifact-stage[hidden],
+.map-artifact[hidden] {
+  display: none !important;
+}
+
+.artifact-stage svg {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  overflow: visible;
+}
+
+.artifact-stage svg text {
+  font-family: var(--mono, "DM Mono", monospace);
+}
+
+.scene-caption {
+  position: relative;
+  inset: auto;
+  z-index: auto;
+  display: flex;
+  gap: 15px;
+  align-items: flex-start;
+  max-width: 560px;
+  margin: 15px 4px 0;
+}
+
+@media (max-width: 600px) {
+  .canvas { height: 390px; }
+  .artifact-stage::before { inset: 11px; }
+  .scene-caption { gap: 9px; margin: 12px 2px 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .artifact-stage *,
+  .artifact-stage *::before,
+  .artifact-stage *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

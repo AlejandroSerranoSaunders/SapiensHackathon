@@ -113,6 +113,61 @@ His army crossed the Alps into northern Italy.
 
 The scene brief should be a structured object rather than free-form agent output. An agent can propose scenes and sources, while ordinary application code validates timestamps, rights metadata, asset URLs, and schema before saving them. This makes the experience easier to inspect and correct.
 
+## Engineering workstreams for a three-engineer MVP
+
+The MVP can be implemented in parallel by assigning one engineer to each workstream below. The boundaries separate playback timing, transcript-aware visual generation, and the user-facing orchestration. The team should agree on the data contracts below before implementation so each workstream can use mocks while the others are in progress.
+
+### 1. Playback and transcript
+
+**Ownership:** audio input and playback state, transcript timing, and the current passage.
+
+**High-level requirements:**
+
+- Load the selected episode audio and expose play, pause, seek, current time, duration, and playback completion.
+- Accept a timestamped WebVTT sidecar or provide a normalized timestamped transcript from the processing pipeline. Keep the audio clock as the source of truth.
+- At any playback time, provide the active passage and its neighboring passages, with start time, end time, text, and optional speaker.
+- Emit a consistent time or passage update when playback advances or the listener seeks. Support commands from the player integration to pause and resume at an exact timestamp.
+- Keep playback usable if transcript or visual preparation is delayed or fails.
+
+**Owned output:** a playback controller and normalized transcript interface. This workstream does not decide which visual should accompany a passage.
+
+### 2. Transcript-to-visual engine
+
+**Ownership:** interpret transcript passages and episode context, select an appropriate visual form, and produce renderable visual moments and exploration branches.
+
+**High-level requirements:**
+
+- Prepare an episode sequence by grouping transcript passages into coherent visual moments. Choose a form that suits the content, such as a map, timeline, comparison, labeled illustration, or tactical/causal diagram. The engine must not assume one artifact type or one hand-authored sequence per episode.
+- For each visual moment, return a validated structured description with its time range, visual type, data/content, title or caption, accessible description, provenance, and any interactive targets.
+- Provide renderer modules or a renderer contract so the player can display different visual types through a common interface. Renderers must receive structured, validated data rather than arbitrary executable markup.
+- On an exploration request, use the current passage, current visual, episode context, and listener prompt to return a connected visual branch with a path back to its source moment.
+- Attach source and rights metadata to factual claims and retrieved imagery. Clearly label generated illustrative material, and return a useful fallback when a visual cannot be prepared.
+- Support asynchronous episode preparation before playback and on-demand branch generation while playback is paused.
+
+**Owned output:** the visual-moment/branch schema, preparation and exploration operations, and visual renderers. This workstream does not control audio playback or own the player layout.
+
+### 3. Player integration and exploration experience
+
+**Ownership:** connect playback/transcript state to the visual engine and implement the shared listening and exploration flow.
+
+**High-level requirements:**
+
+- Request the episode's visual sequence and select the active visual moment using the current playback time. Update visuals at meaningful topic boundaries and keep the transcript, visual highlight, and timeline position aligned.
+- Render visual moments through the visual engine's renderer contract, including loading, unavailable, and error states that do not block audio playback.
+- When a listener activates a visual target, pause immediately and send the engine the target, current passage, current visual, timestamp, and prompt.
+- Show the returned branch alongside a clear route back. “Return to episode” restores the exact paused timestamp and resumes playback.
+- Present the basic player, timeline, chapter navigation, transcript, exploration prompt, branch path, source details, and visual/audio-only controls in a responsive and accessible interface.
+- Keep the integration layer independent of any particular artifact type. It should handle a new renderer through the shared contract without requiring playback logic to change.
+
+**Owned output:** the player shell, orchestration, and exploration UI. It consumes the playback/transcript interface and visual-engine operations; it does not implement transcription or decide visual content itself.
+
+### Shared interface contracts
+
+- **Playback to integration:** current time and duration, playback state, seek/pause/resume commands, and the active timed passage (including neighboring context when requested).
+- **Integration to visual engine:** episode metadata, current passage and timestamp, preparation request or listener prompt, current visual context, and any activated target ID.
+- **Visual engine to integration:** one or more visual moments with stable IDs, time ranges, visual type, renderer data, caption, accessible description, source/provenance metadata, and interactive target IDs. Exploration returns a branch linked to its originating moment.
+- **Isolation for parallel work:** each workstream should be able to build and review against mock inputs and outputs that follow these contracts. Changes to the shared contracts require coordination; internal implementation and files should otherwise remain within the owning workstream.
+
 ## Success signals
 
 - Listeners can explain or correctly recall key concepts better with the visual companion than with audio alone in a small usability study.

@@ -8,6 +8,13 @@
 .branch-form input{width:100%;border:1px solid #d7d7cb;background:#fffef9;border-radius:5px;padding:10px 11px;color:#343a32;font:12px var(--sans)}
 .branch-form input:focus{outline:2px solid #81917a;outline-offset:1px}
 .branch-form .branch-prompt{justify-self:start;border-radius:5px;background:#e9eee4}
+.transcript-range{font:500 9px var(--mono);letter-spacing:.8px;color:#858b7b;margin:10px 0 0!important}
+.transcript-note{font:9px var(--mono)!important;color:#8b8e83!important;margin-top:10px!important}
+.chapters button{line-height:1.4;text-align:left}
+.artifact-hotspot{cursor:pointer;outline:none}
+.artifact-hotspot:hover{filter:brightness(.93)}
+.artifact-hotspot:focus-visible{outline:none;filter:drop-shadow(0 0 4px #fffdf5)}
+.artifact-hotspot:focus-visible text{fill:#2d4835!important;text-decoration:underline}
 .scene-dot:focus-visible,.map-controls button:focus-visible,.icon-button:focus-visible{outline-offset:2px}
 .map-credit,.time-label,.page-footer{color:#797c72}
 @media(max-width:600px){.map-credit{font-size:7px}.city circle{r:16}.city text{font-size:9px}.branch-prompt{font-size:11px;padding:8px 10px}}

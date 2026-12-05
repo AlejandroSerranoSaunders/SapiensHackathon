@@ -1,9 +1,9 @@
 (() => {
   const DURATION = 1060;
   const SCENES = [
-    { start: 0, end: 380, name: 'THE DEPARTURE', kicker: 'THE DEPARTURE · 218 BCE', title: "A route Rome didn't expect.", text: 'From the coast of Iberia, Hannibal turns north — taking the long road toward Italy.', transcript: 'From the coast of Iberia, Hannibal turns north — taking the long road toward Italy.' },
-    { start: 380, end: 720, name: 'THE CROSSING', kicker: 'THE CROSSING · AUTUMN 218 BCE', title: 'The mountains become the enemy.', text: 'For fifteen days they climbed through rain, snow, and narrow passes. The Alps tested every soldier.', transcript: 'For fifteen days they climbed. Through rain, snow, and narrow mountain passes, the army pressed on.' },
-    { start: 720, end: DURATION, name: 'THE DOUBLE ENVELOPMENT', kicker: 'CANNAE · 216 BCE', title: 'Rome walks into the trap.', text: 'At Cannae, Hannibal lets the Roman line push forward — then closes the net from both sides.', transcript: 'At Cannae, Hannibal lets the Roman line push forward — then closes the net from both sides.' }
+    { start: 0, end: 380, name: 'THE ROUTE TO ITALY', kicker: 'THE DEPARTURE · 218 BCE', title: 'A route Rome didn’t expect.', text: 'From Carthago Nova, Hannibal turns north, crosses the Rhône, and heads for the Alpine passes.', transcript: 'Hannibal sets out from Carthago Nova and follows the coast north. After crossing the Rhône, the army turns toward the Alps and the road into Italy.' },
+    { start: 380, end: 720, name: 'THE ALPINE CROSSING', kicker: 'THE CROSSING · AUTUMN 218 BCE', title: 'The mountain crossing takes fifteen days.', text: 'The army climbs through steep, exposed terrain, crosses a high pass, then descends into the Po valley.', transcript: 'The ascent begins after ten days along the Isère. The crossing takes fifteen days in Polybius’s account; the exact pass Hannibal used is still debated.' },
+    { start: 720, end: DURATION, name: 'CANNAE · DOUBLE ENVELOPMENT', kicker: 'TWO YEARS LATER · 216 BCE', title: 'The center yields. The wings close in.', text: 'At Cannae, the Roman line presses into Hannibal’s center. Carthaginian wings and cavalry turn inward around it.', transcript: 'Two years later at Cannae, the Carthaginian center gives ground as the Roman infantry advances. The wings hold, then cavalry circles behind the Roman line.' }
   ];
   const answers = {
     'Why did Hannibal start in Iberia?': {
@@ -34,7 +34,7 @@
   const player = document.querySelector('.player-card');
   const playButton = $('playButton'), track = $('progressTrack'), fill = $('progressFill'), thumb = $('progressThumb');
   const branch = $('branchCard'), branchContent = $('branchContent');
-  let time = 0, speed = 1, playing = false, timer = null, branchOrigin = null, zoom = 1;
+  let time = 0, speed = 1, playing = false, timer = null, branchOrigin = null, zoom = 1, lastArtifactScene = -1;
   const clamp = (n, min, max) => Math.max(min, Math.min(max, n));
   const fmt = (n) => `${String(Math.floor(n / 60)).padStart(2, '0')}:${String(Math.floor(n % 60)).padStart(2, '0')}`;
 
@@ -42,6 +42,12 @@
   function render() {
     time = clamp(time, 0, DURATION);
     const pct = time / DURATION * 100, sceneIndex = sceneAt(time), scene = SCENES[sceneIndex];
+    $('mapArtifact').hidden = sceneIndex !== 0;
+    $('artifactStage').hidden = sceneIndex === 0;
+    if (sceneIndex !== lastArtifactScene) {
+      if (sceneIndex > 0) window.VisualArtifacts.render(sceneIndex, $('artifactStage'));
+      lastArtifactScene = sceneIndex;
+    }
     fill.style.width = `${pct}%`; thumb.style.left = `${pct}%`;
     track.setAttribute('aria-valuenow', Math.round(time));
     track.setAttribute('aria-valuetext', `${fmt(time)} of ${fmt(DURATION)}`);
@@ -55,12 +61,13 @@
     $('captionText').textContent = scene.text;
     $('momentTime').textContent = `${fmt(scene.start)} — ${fmt(scene.end)}`;
     $('momentName').textContent = scene.name;
+    $('transcriptRange').textContent = `${fmt(scene.start)}–${fmt(scene.end)} · ${scene.name}`;
     $('sceneProgressFill').style.width = `${(time - scene.start) / (scene.end - scene.start) * 100}%`;
     $('transcriptCurrent').textContent = scene.transcript;
     document.querySelectorAll('.scene-dot').forEach((dot, i) => dot.classList.toggle('active', i === sceneIndex));
     // Follow the route's actual SVG geometry so the marker travels smoothly between places.
     const route = $('routeLine');
-    const progress = time / DURATION;
+    const progress = clamp(time / SCENES[0].end, 0, 1);
     if (route && route.getTotalLength) {
       const p = route.getPointAtLength(route.getTotalLength() * progress);
       $('activeMarker').setAttribute('transform', `translate(${p.x} ${p.y})`);
@@ -132,13 +139,23 @@
     const again = document.createElement('button'); again.type = 'button'; again.className = 'branch-prompt'; again.textContent = '← Ask another question';
     again.addEventListener('click', () => showBranch(branchOrigin.question)); branchContent.append(again);
   }
-  document.querySelectorAll('[data-explore]').forEach((place) => {
-    const activate = () => { const q = place.dataset.explore; branchOrigin && (branchOrigin.answerBody = answers[q].body); showBranch(q); if (branchOrigin) branchOrigin.answerBody = answers[q].body; };
-    place.addEventListener('click', activate); place.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activate(); } });
+  function activateExploration(place) {
+    const question = place.dataset.explore;
+    showBranch(question);
+    if (branchOrigin) branchOrigin.answerBody = answers[question]?.body || 'The illustration highlights a key moment in the campaign. Ask a question to see a short, prewritten example response.';
+  }
+  document.addEventListener('click', (event) => {
+    const place = event.target.closest?.('[data-explore]');
+    if (place) activateExploration(place);
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    const place = event.target.closest?.('[data-explore]');
+    if (place) { event.preventDefault(); activateExploration(place); }
   });
   function closeBranch(resume) {
     if (branch.classList.contains('hidden')) return;
-    branch.classList.add('hidden'); $('visualMode').textContent = 'FOLLOWING THE EPISODE'; $('exploreNudge').classList.remove('hidden');
+    branch.classList.add('hidden'); $('visualMode').textContent = 'SIMULATED VISUALS · FOLLOWING THE STORY'; $('exploreNudge').classList.remove('hidden');
     if (resume && branchOrigin) { time = branchOrigin.time; render(); play(); }
     branchOrigin = null;
   }

@@ -10,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="accessibility.css">
+  <link rel="stylesheet" href="artifact-styles.css">
 </head>
 <body>
   <header class="topbar">
@@ -47,9 +48,10 @@
     </section>
 
     <section class="visual-section" aria-label="Episode visual">
-      <div class="visual-topline"><div class="visual-label"><span class="visual-indicator"></span><span id="visualMode">FOLLOWING THE EPISODE</span></div><button class="transcript-toggle" id="transcriptButton">TRANSCRIPT <span>＋</span></button></div>
+      <div class="visual-topline"><div class="visual-label"><span class="visual-indicator"></span><span id="visualMode">SIMULATED VISUALS · FOLLOWING THE STORY</span></div><button class="transcript-toggle" id="transcriptButton">SAMPLE CUES <span>＋</span></button></div>
       <div class="canvas" id="canvas">
         <div class="canvas-grain"></div>
+        <div class="map-artifact" id="mapArtifact" aria-label="Route map artifact">
         <div class="map-label map-label-north">G A L L I A</div><div class="map-label map-label-south">I T A L I A</div>
         <svg class="route-map" viewBox="0 0 900 490" role="img" aria-label="Illustrated map of Hannibal's route across the Alps">
           <defs><pattern id="water" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M0 8 Q2 5 5 8 T10 8" fill="none" stroke="#cad8d4" stroke-width=".7" opacity=".55"/></pattern><filter id="soft"><feGaussianBlur stdDeviation="3"/></filter></defs>
@@ -66,24 +68,27 @@
           <g class="city city-start" tabindex="0" role="button" data-explore="Why did Hannibal start in Iberia?" aria-label="Explore Carthago Nova"><circle cx="115" cy="262" r="13"/><text x="115" y="291">CARTHAGO NOVA</text></g>
           <g class="city city-crossing" tabindex="0" role="button" data-explore="What made crossing the Alps so difficult?" aria-label="Explore the Alpine crossing"><circle cx="519" cy="194" r="13"/><text x="519" y="224">THE ALPS</text></g>
           <g class="city city-end" tabindex="0" role="button" data-explore="Why was the Battle of Cannae such a turning point?" aria-label="Explore Cannae"><circle cx="774" cy="165" r="13"/><text x="774" y="194">CANNAE</text></g>
-          <g class="map-annotation"><path d="M424 166v-36h64"/><text x="492" y="128">2,500 m</text><text class="annotation-sub" x="492" y="143">THE HIGH PASSES</text></g>
+          <g class="map-annotation"><path d="M424 166v-36h64"/><text x="492" y="128">≈2,500 m</text><text class="annotation-sub" x="492" y="143">SCHEMATIC · PASS DEBATED</text></g>
         </svg>
-        <div class="scene-caption"><div class="caption-index" id="captionIndex">01 <span>/ 03</span></div><div><div class="caption-kicker" id="captionKicker">THE DEPARTURE · 218 BCE</div><h3 id="captionTitle">A route Rome didn't expect.</h3><p id="captionText">From the coast of Iberia, Hannibal turns north — taking the long road toward Italy.</p></div></div>
         <div class="map-controls"><button id="zoomOut" aria-label="Zoom out">−</button><span id="zoomLevel">100%</span><button id="zoomIn" aria-label="Zoom in">＋</button><span class="control-divider"></span><button id="resetMap" aria-label="Reset map position">⤢</button></div>
-        <div class="map-credit">ILLUSTRATIVE MAP <span>·</span> NOT TO SCALE</div>
+        <div class="map-credit">SCHEMATIC ROUTE <span>·</span> PASS DEBATED <span>·</span> POLYBIUS 3.39–56</div>
         <div class="explore-nudge" id="exploreNudge"><span class="nudge-sparkle">✳</span> Tap a place to explore it <span class="nudge-arrow">↗</span></div>
+        </div>
+        <div class="artifact-stage" id="artifactStage" hidden aria-live="polite" aria-label="Scene illustration"></div>
         <div class="branch-card hidden" id="branchCard"><div class="branch-tag"><span>✳</span> A CLOSER LOOK</div><button class="branch-close" id="branchClose" aria-label="Close exploration">×</button><div class="branch-content" id="branchContent"></div><button class="return-button" id="returnButton"><span>←</span> Return to episode <span class="return-hint">RESUME AT <b id="returnTime">00:00</b></span></button></div>
       </div>
+      <div class="scene-caption"><div class="caption-index" id="captionIndex">01 <span>/ 03</span></div><div><div class="caption-kicker" id="captionKicker">THE DEPARTURE · 218 BCE</div><h3 id="captionTitle">A route Rome didn't expect.</h3><p id="captionText">From the coast of Iberia, Hannibal turns north — taking the long road toward Italy.</p></div></div>
       <div class="visual-footer"><div class="scene-progress"><span class="scene-progress-fill" id="sceneProgressFill"></span></div><div class="scene-footer-left"><span id="momentTime">00:00 — 06:20</span><span class="footer-sep">·</span><span id="momentName">THE DEPARTURE</span></div><div class="scene-dots"><button class="scene-dot active" aria-label="Departure visual" data-scene="0"></button><button class="scene-dot" aria-label="Alpine crossing visual" data-scene="1"></button><button class="scene-dot" aria-label="Cannae visual" data-scene="2"></button></div></div>
     </section>
 
-    <section class="transcript-panel hidden" id="transcriptPanel"><div class="transcript-head"><span>NOW PLAYING</span><button id="closeTranscript" aria-label="Close transcript">×</button></div><p class="transcript-past">For fifteen days they climbed. Through rain, snow, and narrow mountain passes, the army pressed on.</p><p class="transcript-current" id="transcriptCurrent">From the coast of Iberia, Hannibal turns north — taking the long road toward Italy.</p><p class="transcript-future">The Romans expected him to arrive by sea. They never imagined he would come over the mountains.</p></section>
-    <section class="chapters hidden" id="chapters"><div><span>00:00</span><button data-seek="0">The departure</button></div><div><span>06:20</span><button data-seek="382">The crossing</button></div><div><span>12:00</span><button data-seek="720">The double envelopment</button></div></section>
+    <section class="transcript-panel hidden" id="transcriptPanel"><div class="transcript-head"><span>PREWRITTEN SAMPLE CUE</span><button id="closeTranscript" aria-label="Close sample cue">×</button></div><p class="transcript-range" id="transcriptRange">00:00–06:20 · THE ROUTE TO ITALY</p><p class="transcript-current" id="transcriptCurrent">Hannibal sets out from Carthago Nova and follows the coast north. After crossing the Rhône, the army turns toward the Alps and the road into Italy.</p><p class="transcript-note">Illustrative narration and demo timings; not an audio transcript.</p></section>
+    <section class="chapters hidden" id="chapters"><div><span>00:00</span><button data-seek="0">Carthago Nova: route to Italy · 218 BCE</button></div><div><span>06:20</span><button data-seek="380">Alpine crossing · autumn 218 BCE</button></div><div><span>12:00</span><button data-seek="720">Cannae: double envelopment · 216 BCE</button></div></section>
     <footer class="page-footer"><span>MADE FOR THE IN-BETWEEN MOMENTS</span><span>AN INTERACTION STUDY <i>✳</i></span></footer>
   </main>
 
   <div class="toast hidden" id="toast" role="status"></div>
   <dialog id="aboutDialog"><button class="dialog-close" id="closeAbout" aria-label="Close">×</button><div class="eyebrow small">A NOTE ON THIS DEMO</div><h2>A small experiment<br>in listening differently.</h2><p>This is an exploratory interaction prototype. The episode, visuals, timings, and example responses are simulated and prewritten. Nothing here represents a final product design.</p><button class="dialog-action" id="gotIt">Got it <span>↗</span></button></dialog>
+  <script src="visual-artifacts.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
