@@ -1,6 +1,7 @@
 import { useId } from "react";
 import type { BiographyVisualMoment, VisualInteractionTarget } from "@/lib/visual-template-moments";
 import styles from "./biography-template.module.css";
+import { VisualImage } from "./visual-image";
 
 type BiographyTemplateProps = {
   moment: BiographyVisualMoment;
@@ -34,6 +35,8 @@ export function BiographyTemplate({ moment, currentTime, onSelectTarget }: Biogr
           <p className={styles.role}>{data.role}</p>
         </div>
       </header>
+
+      {data.image && <VisualImage image={data.image} />}
 
       <div className={styles.spellingNote}>
         <span className={styles.noteMark} aria-hidden="true">i</span>

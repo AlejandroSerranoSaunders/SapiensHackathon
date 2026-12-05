@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import { generateExplorationBranch, validateCues } from "@/lib/ai-visuals";
 import type { VisualMoment } from "@/lib/visual-template-moments";
 
@@ -25,6 +26,15 @@ export async function POST(request: Request) {
       !prompt || prompt.length > 1200) {
     return Response.json({ error: "The exploration needs a selected visual, target, transcript, and prompt." }, { status: 400 });
   }
+  const requestId = randomUUID();
+  const startedAt = Date.now();
+  console.info("[visuals:explore] started", {
+    requestId,
+    cueCount: cues.length,
+    promptCharacters: prompt.length,
+    sourceRange: { start: current.start, end: current.end },
+    targetAt: target.at,
+  });
   try {
     const branch = await generateExplorationBranch({
       title: typeof input.title === "string" ? input.title.slice(0, 160) : "Untitled episode",
@@ -38,10 +48,18 @@ export async function POST(request: Request) {
         evidence: typeof target.evidence === "string" ? target.evidence.slice(0, 500) : "",
       },
       prompt,
+      requestId,
     });
-    return Response.json({ moment: branch });
+    console.info("[visuals:explore] completed", { requestId, durationMs: Date.now() - startedAt });
+    return Response.json({ moment: branch, requestId }, { headers: { "x-request-id": requestId } });
   } catch (error) {
     const message = error instanceof Error ? error.message : "Exploration generation failed. Try again.";
-    return Response.json({ error: message }, { status: 503 });
+    console.error("[visuals:explore] failed", {
+      requestId,
+      durationMs: Date.now() - startedAt,
+      errorName: error instanceof Error ? error.name : "UnknownError",
+      message,
+    });
+    return Response.json({ error: message, requestId }, { status: 503, headers: { "x-request-id": requestId } });
   }
 }

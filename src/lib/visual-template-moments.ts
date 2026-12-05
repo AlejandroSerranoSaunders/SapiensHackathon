@@ -14,8 +14,11 @@ export type BiographyTemplateData = {
   transcriptSpelling: string;
   spellingNote: string;
   referenceUrl: string;
+  image?: VisualImage;
   milestones: BiographyMilestone[];
 };
+
+export type VisualImage = { url: string; alt: string; credit?: string; sourceUrl?: string };
 
 export type MapRegion = {
   id: string;
@@ -52,14 +55,26 @@ export type GeneratedVisualPoint = {
 
 export type VisualInteractionTarget = GeneratedVisualPoint;
 
+/** Layouts that have a renderer and validation rules the visual AI can use. */
+export const AI_SUPPORTED_VISUAL_LAYOUTS = [
+  { id: "timeline", use: "ordered events, milestones, or change over time" },
+  { id: "concept-map", use: "related people, places, or ideas when their links are stated in the transcript" },
+  { id: "comparison", use: "two sides, periods, or stated purposes that the transcript explicitly contrasts" },
+  { id: "process", use: "ordered stages or steps whose sequence is described in the transcript" },
+  { id: "evidence-board", use: "quote-centered claims or evidence that need clear speaker/transcript attribution" },
+] as const;
+
+export type AIVisualLayout = (typeof AI_SUPPORTED_VISUAL_LAYOUTS)[number]["id"];
+
 export type GeneratedVisualMoment = VisualMomentBase & {
   templateId: "generated-visual";
   data: {
-    type: "timeline" | "concept-map" | "comparison";
+    type: AIVisualLayout;
     summary: string;
     points: GeneratedVisualPoint[];
     provenance: "episode-grounded" | "AI-generated";
     parentId?: string;
+    image?: VisualImage;
   };
 };
 

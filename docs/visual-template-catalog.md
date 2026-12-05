@@ -11,12 +11,14 @@ Examples below span possible podcast subjects. San Francisco examples are limite
 ## Current renderer coverage
 
 The player currently renders biography and regional-map components, plus a
-structured visual component with timeline, concept-map, and comparison layouts.
-The San Francisco VTT now exercises all five forms through the Abe Ruef profile,
-the annexation map, a 1911 cultural-revival timeline, a two-purpose exposition
-comparison, a 1906–1915 recovery timeline, and a fairground lifecycle concept
-map. Other entries in this catalog are candidates; each needs its own data
-contract, renderer, and evidence rules before it can be emitted safely.
+structured visual component with timeline, concept-map, comparison, process,
+and evidence-board layouts. AI preparation and exploration can select the latter
+five layouts. The San Francisco VTT exercises biography, map, timeline,
+comparison, and concept-map through the Abe Ruef profile, annexation map, 1911
+cultural-revival timeline, two-purpose exposition comparison, 1906–1915 recovery
+timeline, and fairground lifecycle concept map. Other entries in this catalog
+are candidates; each needs its own data contract, renderer, and evidence rules
+before it can be emitted safely.
 
 ## Where and how did it happen?
 

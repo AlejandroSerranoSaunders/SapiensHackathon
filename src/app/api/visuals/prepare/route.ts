@@ -1,6 +1,16 @@
+import { randomUUID } from "node:crypto";
 import { prepareVisualSequence, validateCues } from "@/lib/ai-visuals";
 
 export const maxDuration = 75;
+
+/** Report only whether AI is configured; never expose the secret key itself. */
+export async function GET() {
+  console.info("[visuals:prepare] configuration check", { configured: Boolean(process.env.OPENAI_API_KEY) });
+  return Response.json(
+    { configured: Boolean(process.env.OPENAI_API_KEY) },
+    { headers: { "Cache-Control": "no-store" } },
+  );
+}
 
 export async function POST(request: Request) {
   let body: unknown;
@@ -16,11 +26,30 @@ export async function POST(request: Request) {
   const cues = validateCues(input.cues);
   if (!cues) return Response.json({ error: "Add a timestamped transcript with 1 to 700 passages (up to 100,000 characters)." }, { status: 400 });
   const title = typeof input.title === "string" ? input.title.slice(0, 160) : "Untitled episode";
+  const requestId = randomUUID();
+  const startedAt = Date.now();
+  console.info("[visuals:prepare] started", {
+    requestId,
+    cueCount: cues.length,
+    transcriptCharacters: cues.reduce((total, cue) => total + cue.text.length, 0),
+    model: process.env.OPENAI_MODEL || "gpt-6-luna",
+  });
   try {
-    const moments = await prepareVisualSequence(title, cues);
-    return Response.json({ moments });
+    const moments = await prepareVisualSequence(title, cues, requestId);
+    console.info("[visuals:prepare] completed", {
+      requestId,
+      momentCount: moments.length,
+      durationMs: Date.now() - startedAt,
+    });
+    return Response.json({ moments, requestId }, { headers: { "x-request-id": requestId } });
   } catch (error) {
     const message = error instanceof Error ? error.message : "Visual preparation failed. Try again.";
-    return Response.json({ error: message }, { status: 503 });
+    console.error("[visuals:prepare] failed", {
+      requestId,
+      durationMs: Date.now() - startedAt,
+      errorName: error instanceof Error ? error.name : "UnknownError",
+      message,
+    });
+    return Response.json({ error: message, requestId }, { status: 503, headers: { "x-request-id": requestId } });
   }
 }

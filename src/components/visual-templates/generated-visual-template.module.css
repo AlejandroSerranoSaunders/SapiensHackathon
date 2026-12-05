@@ -1,0 +1,56 @@
+.root {
+  min-height: 100%;
+  padding: clamp(20px, 3.5vw, 42px);
+  display: flex;
+  flex-direction: column;
+  background: radial-gradient(ellipse at 50% 40%, #f8faf5 0%, #fffefa 75%);
+}
+
+.header { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; }
+.header h2 { margin: 7px 0 5px; color: var(--ink); font-family: var(--serif); font-size: clamp(25px, 3.4vw, 38px); font-weight: 400; letter-spacing: -.04em; line-height: 1.05; }
+.summary { max-width: 540px; margin: 0; color: var(--ink-soft); font-size: 12px; line-height: 1.6; }
+.badge { flex: 0 0 auto; padding: 6px 9px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); background: rgb(255 255 255 / 70%); font-size: 8px; }
+.points { margin: auto 0; padding: 30px 0 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 13px; }
+.point { width: 100%; min-height: 142px; padding: 16px; display: flex; align-items: flex-start; gap: 12px; border: 1px solid var(--line); border-radius: 14px; color: var(--ink); background: rgb(255 255 255 / 85%); cursor: pointer; text-align: left; box-shadow: 0 7px 22px rgb(39 50 41 / 5%); transition: border-color .16s ease, transform .16s ease, box-shadow .16s ease; }
+.point:hover, .point.selected { border-color: #91aa91; box-shadow: 0 9px 24px rgb(39 50 41 / 10%); transform: translateY(-2px); }
+.point:focus-visible { outline: 3px solid rgb(49 93 74 / 45%); outline-offset: 3px; }
+.marker { width: 31px; height: 31px; display: grid; place-items: center; flex: 0 0 auto; border: 1px solid #d4dfd2; border-radius: 50%; color: var(--green); background: var(--green-wash); font-size: 9px; font-weight: 700; }
+.pointCopy { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.pointCopy strong { color: var(--ink); font-family: var(--serif); font-size: 17px; font-weight: 500; line-height: 1.13; }
+.pointCopy > span { color: var(--ink-soft); font-size: 10px; line-height: 1.55; }
+.pointCopy small { margin-top: auto; color: var(--green); font-size: 9px; }
+.footer { padding-top: 10px; display: flex; justify-content: space-between; gap: 10px; border-top: 1px solid var(--line); color: var(--muted); font-size: 9px; }
+
+.conceptMap .point { border-radius: 25px 13px 25px 13px; }
+.comparison { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.comparison > div { min-width: 0; }
+.comparison .point { min-height: 166px; }
+.timeline { grid-template-columns: 1fr; gap: 0; padding-left: 12px; }
+.timeline > div { position: relative; padding: 0 0 0 17px; border-left: 1px solid #ced9cc; }
+.timeline > div:last-child { border-left-color: transparent; }
+.timeline > div::before { content: ''; width: 8px; height: 8px; position: absolute; top: 20px; left: -5px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 4px #edf3ec; }
+.timeline .point { min-height: auto; margin-bottom: 10px; }
+.process { grid-template-columns: 1fr; gap: 0; padding-left: 12px; }
+.process > div { position: relative; padding: 0 0 0 17px; border-left: 1px solid #ced9cc; }
+.process > div:last-child { border-left-color: transparent; }
+.process > div::before { content: '↓'; position: absolute; top: 17px; left: -7px; color: var(--green); background: #f8faf5; font-size: 12px; }
+.process .point { min-height: auto; margin-bottom: 10px; }
+.evidenceBoard { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); align-items: stretch; }
+.evidenceBoard .point { min-height: 190px; }
+.evidence { margin: 4px 0; color: #52615a; font-family: var(--serif); font-size: 13px; font-style: italic; line-height: 1.45; }
+.reached .marker { color: #fff; border-color: var(--green); background: var(--green); }
+.upcoming { opacity: .74; }
+
+@media (max-width: 680px) {
+  .root { padding: 19px 15px; }
+  .header { flex-direction: column; gap: 9px; }
+  .header h2 { font-size: 27px; }
+  .points { grid-template-columns: 1fr; padding-block: 18px; gap: 8px; }
+  .point, .comparison .point { min-height: 106px; padding: 12px; }
+  .comparison, .evidenceBoard { grid-template-columns: 1fr; }
+  .footer { font-size: 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .point { transition: none; }
+}

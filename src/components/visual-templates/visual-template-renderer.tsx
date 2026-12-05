@@ -1,7 +1,7 @@
 import type { VisualInteractionTarget, VisualMoment } from "@/lib/visual-template-moments";
-import { BiographyTemplate } from "./visual-templates/biography-template";
-import RegionalMapTemplate from "./visual-templates/regional-map-template";
-import { GeneratedVisualTemplate } from "./visual-templates/generated-visual-template";
+import { BiographyTemplate } from "./biography-template";
+import RegionalMapTemplate from "./regional-map-template";
+import { GeneratedVisualTemplate } from "./generated-visual-template";
 
 type VisualTemplateRendererProps = {
   moment: VisualMoment;
