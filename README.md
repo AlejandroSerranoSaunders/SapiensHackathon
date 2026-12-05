@@ -88,7 +88,7 @@ evidence are marked as AI-generated explanations.
 
 ```sh
 python3 scripts/ingest_podcast.py content/san_francisco_rebuild_demo.content.json
-python3 scripts/serve.sh
+sh scripts/serve.sh
 ```
 
 - Studio: <http://127.0.0.1:8000/studio/>
