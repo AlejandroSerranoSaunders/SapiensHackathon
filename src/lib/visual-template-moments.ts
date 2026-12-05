@@ -48,12 +48,14 @@ export type MapTemplateData = {
 export type GeneratedVisualPoint = {
   id: string;
   label: string;
+  dateLabel?: string;
   detail: string;
   at: number;
   evidence: string;
 };
 
 export type VisualInteractionTarget = GeneratedVisualPoint;
+export type VisualConnection = { from: string; to: string; label: string; at: number; evidence: string };
 
 /** Layouts that have a renderer and validation rules the visual AI can use. */
 export const AI_SUPPORTED_VISUAL_LAYOUTS = [
@@ -62,6 +64,7 @@ export const AI_SUPPORTED_VISUAL_LAYOUTS = [
   { id: "comparison", use: "two sides, periods, or stated purposes that the transcript explicitly contrasts" },
   { id: "process", use: "ordered stages or steps whose sequence is described in the transcript" },
   { id: "evidence-board", use: "quote-centered claims or evidence that need clear speaker/transcript attribution" },
+  { id: "archival-photo", use: "a specific photograph, historical image, or document that helps explain the passage" },
 ] as const;
 
 export type AIVisualLayout = (typeof AI_SUPPORTED_VISUAL_LAYOUTS)[number]["id"];
@@ -75,6 +78,7 @@ export type GeneratedVisualMoment = VisualMomentBase & {
     provenance: "episode-grounded" | "AI-generated";
     parentId?: string;
     image?: VisualImage;
+    connections?: VisualConnection[];
   };
 };
 
@@ -298,6 +302,21 @@ export function buildSanFranciscoTemplateMoments(cues: Cue[]): VisualMoment[] {
   return [biography, ...additionalMoments, map].sort((left, right) => left.start - right.start);
 }
 
+export function getVisualPlaybackStart(moment: VisualMoment): number {
+  if (moment.templateId !== "generated-visual" || !moment.data.points.length) return moment.start;
+  return Math.max(moment.start, Math.min(...moment.data.points.map((point) => point.at)));
+}
+
 export function getActiveVisualMoment(moments: VisualMoment[], time: number): VisualMoment | null {
-  return moments.find((moment) => time >= moment.start && time < moment.end) ?? null;
+  return moments.find((moment) => time >= getVisualPlaybackStart(moment) && time < moment.end) ?? null;
+}
+
+/** Keep the canvas populated between timestamped visuals without changing their ranges. */
+export function getVisualOutsideRange(orderedMoments: VisualMoment[], time: number): VisualMoment | null {
+  let visible = orderedMoments[0] ?? null;
+  for (const moment of orderedMoments) {
+    if (getVisualPlaybackStart(moment) > time) break;
+    visible = moment;
+  }
+  return visible;
 }

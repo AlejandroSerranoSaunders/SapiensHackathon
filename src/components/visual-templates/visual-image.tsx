@@ -1,12 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import type { VisualImage as VisualImageData } from "@/lib/visual-template-moments";
 
 /** Display a credited image supplied by a visual moment, with a graceful broken-link fallback. */
-export function VisualImage({ image }: { image: VisualImageData }) {
+export function VisualImage({ image, fallback = null }: { image: VisualImageData; fallback?: ReactNode }) {
   const [failed, setFailed] = useState(false);
-  if (failed) return null;
+  if (failed) return fallback;
   return (
     <figure className="visual-image">
       <img src={image.url} alt={image.alt} loading="lazy" onError={() => setFailed(true)} />

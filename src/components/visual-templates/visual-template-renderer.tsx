@@ -7,6 +7,7 @@ type VisualTemplateRendererProps = {
   moment: VisualMoment;
   currentTime: number;
   onSelectTarget: (target: VisualInteractionTarget) => void;
+  onSeek: (time: number) => void;
 };
 
 /** Select the authored template for a visual moment. */
@@ -14,6 +15,7 @@ export function VisualTemplateRenderer({
   moment,
   currentTime,
   onSelectTarget,
+  onSeek,
 }: VisualTemplateRendererProps) {
   switch (moment.templateId) {
     case "biography":
@@ -33,7 +35,7 @@ export function VisualTemplateRenderer({
         />
       );
     case "generated-visual":
-      return <GeneratedVisualTemplate moment={moment} currentTime={currentTime} onSelectTarget={onSelectTarget} />;
+      return <GeneratedVisualTemplate moment={moment} currentTime={currentTime} onSelectTarget={onSelectTarget} onSeek={onSeek} />;
     default:
       return (
         <div role="status" aria-live="polite">

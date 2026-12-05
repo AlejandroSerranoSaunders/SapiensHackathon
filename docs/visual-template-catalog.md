@@ -10,10 +10,12 @@ Examples below span possible podcast subjects. San Francisco examples are limite
 
 ## Current renderer coverage
 
-The player currently renders biography and regional-map components, plus a
-structured visual component with timeline, concept-map, comparison, process,
-and evidence-board layouts. AI preparation and exploration can select the latter
-five layouts. The San Francisco VTT exercises biography, map, timeline,
+The player renders biography and regional-map components, plus six layouts for
+episode preparation: a timeline with a playhead, an SVG relationship diagram,
+a split comparison, a connected process flow, an evidence board, and a sourced
+photo with passage annotations. Preparation considers the eligible layouts for
+each moment and favors a varied sequence. Photos depend on a suitable Commons
+result. The San Francisco VTT has authored biography, map, timeline,
 comparison, and concept-map through the Abe Ruef profile, annexation map, 1911
 cultural-revival timeline, two-purpose exposition comparison, 1906–1915 recovery
 timeline, and fairground lifecycle concept map. Other entries in this catalog
