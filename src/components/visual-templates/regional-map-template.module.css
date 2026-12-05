@@ -36,97 +36,69 @@
   line-height: 1.5;
 }
 
-.badge {
-  flex: 0 0 auto;
-  border-radius: 999px;
-  background: #eff5f2;
-  color: #42675d;
-  padding: 7px 11px;
-  font-size: 0.75rem;
-  font-weight: 650;
-}
-
 .mapFrame {
   margin: 0 16px;
   overflow: hidden;
   border-radius: 14px;
-  background: #f5f8f6;
+  background: #fff;
 }
 
 .map {
   display: block;
   width: 100%;
   height: auto;
-  max-height: 480px;
+  max-height: 560px;
 }
 
-.water { fill: #dcecf0; }
-.waterLabel {
-  fill: #62818b;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  writing-mode: vertical-rl;
-}
-
-.region {
-  fill: #9bc8ae;
-  stroke: #477b62;
-  stroke-width: 3;
+.bubble {
+  fill: #1d6b4f;
+  fill-opacity: 0.1;
+  stroke: #12563c;
+  stroke-width: 1.1;
   cursor: pointer;
-  transition: fill 140ms ease, stroke-width 140ms ease;
+  transition: fill-opacity 140ms ease, stroke-width 140ms ease;
 }
 
-.region:hover, .selected {
-  fill: #61a77f;
-  stroke: #1f6044;
-  stroke-width: 5;
+.bubble:hover,
+.selected {
+  fill-opacity: 0.24;
+  stroke-width: 1.5;
 }
 
-.region:focus-visible {
-  fill: #61a77f;
+.bubble:focus-visible {
+  outline: none;
+  fill-opacity: 0.24;
   stroke: #102d22;
-  stroke-width: 6;
-  stroke-dasharray: 3 2;
+  stroke-width: 1.6;
+  stroke-dasharray: 1.4 0.9;
 }
 
-.regionLabel {
-  fill: #234d3a;
-  font-size: 12px;
+.bubbleLabel {
+  fill: #0d3327;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2.4px;
   font-weight: 700;
-  text-anchor: middle;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 0.7px;
+  stroke-linejoin: round;
   pointer-events: none;
 }
 
-.city { cursor: pointer; }
-.city:focus-visible { outline: none; }
-.city:focus-visible circle {
-  stroke: #102d22;
-  stroke-width: 5;
-  filter: drop-shadow(0 0 2px #fff);
-}
-.dot, .selectedDot { fill: #d4773e; stroke: #fff; stroke-width: 3; }
-.selectedDot { fill: #8c3f21; }
-.cityLabel { fill: #633d2d; font-size: 13px; font-weight: 750; pointer-events: none; }
-
-.legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  padding: 14px 24px 18px;
-}
-
-.legend span {
-  border: 1px solid #d9e6df;
-  border-radius: 999px;
-  background: #f7faf8;
-  color: #426358;
-  padding: 5px 10px;
-  font-size: 0.78rem;
+.placeLabel {
+  fill: #0d3327;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2.4px;
+  font-weight: 700;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 0.7px;
+  stroke-linejoin: round;
+  pointer-events: none;
 }
 
 .outcome {
-  margin: 0 24px 22px;
+  margin: 14px 24px 22px;
   border-left: 4px solid #c7794d;
   background: #fbf3ee;
   color: #663f2b;
@@ -142,13 +114,12 @@
 }
 
 @media (max-width: 560px) {
-  .header { flex-direction: column; padding: 18px 18px 12px; gap: 10px; }
+  .header { padding: 18px 18px 12px; gap: 10px; }
   .mapFrame { margin: 0 10px; }
-  .legend { padding: 12px 18px 16px; }
-  .regionLabel { font-size: 14px; }
-  .cityLabel { font-size: 15px; }
+  .bubbleLabel { font-size: 3.1px; }
+  .placeLabel { font-size: 3.1px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .region { transition: none; }
+  .bubble { transition: none; }
 }

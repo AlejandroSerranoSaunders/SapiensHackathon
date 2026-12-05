@@ -20,25 +20,41 @@ export type BiographyTemplateData = {
 
 export type VisualImage = { url: string; alt: string; credit?: string; sourceUrl?: string };
 
+export type MapOval = { cx: number; cy: number; rx: number; ry: number; rot?: number };
+
+export type MapLabelAnchor = "start" | "middle" | "end";
+
 export type MapRegion = {
   id: string;
   name: string;
   detail: string;
   at: number;
   evidence: string;
-  polygon: { x: number; y: number }[];
-  labelPosition: { x: number; y: number };
+  oval: MapOval;
+  label: { x: number; y: number; anchor: MapLabelAnchor };
 };
 
-export type MapCity = { name: string; at: number; x: number; y: number };
+export type MapLabel = {
+  id: string;
+  text: string;
+  x: number;
+  y: number;
+  anchor: MapLabelAnchor;
+  at: number;
+};
+
+/** Base map drawn at this size, in the same units as the ovals. */
+export type MapImage = { src: string; width: number; height: number };
 
 export type MapTemplateData = {
   type: "regional-map";
   title: string;
   year: string;
   summary: string;
+  image: MapImage;
+  viewBox: string;
   regions: MapRegion[];
-  cities: MapCity[];
+  labels: MapLabel[];
   outcomeAt: number;
   outcome: string;
   followUpAt: number;
@@ -202,16 +218,39 @@ export function buildSanFranciscoTemplateMoments(cues: Cue[]): VisualMoment[] {
     title: "A 1912 proposal to expand the city",
     year: "1912",
     summary: "The episode describes a proposed annexation reaching across the Bay and into nearby counties.",
+    image: { src: "/map/sf-bay-area.svg", width: 210, height: 297 },
+    viewBox: "10 10 145 150",
     regions: [
-      { id: "san-francisco", name: "San Francisco", detail: "The city at the center of the proposed expansion.", at: movement.start, evidence: movement.text, polygon: [{x:286,y:190},{x:330,y:176},{x:350,y:235},{x:330,y:300},{x:292,y:286},{x:278,y:238}], labelPosition: {x:303,y:245} },
-      { id: "marin", name: "Southern Marin County", detail: "Named in the proposed annexation area.", at: marinAndSanMateo.start, evidence: marinAndSanMateo.text, polygon: [{x:245,y:40},{x:333,y:44},{x:352,y:101},{x:322,y:159},{x:278,y:174},{x:242,y:137}], labelPosition: {x:292,y:111} },
-      { id: "san-mateo", name: "Northern San Mateo County", detail: "Named in the proposed annexation area.", at: sanMateo.start, evidence: sanMateo.text, polygon: [{x:284,y:312},{x:329,y:306},{x:345,y:361},{x:332,y:414},{x:294,y:403},{x:275,y:351}], labelPosition: {x:303,y:367} },
-      { id: "alameda", name: "Alameda County", detail: "The proposal reached across the Bay into Alameda County.", at: alameda.start, evidence: alameda.text, polygon: [{x:420,y:126},{x:527,y:112},{x:565,y:157},{x:555,y:231},{x:511,y:258},{x:451,y:238},{x:429,y:197}], labelPosition: {x:474,y:150} },
+      {
+        id: "marin",
+        name: "Southern Marin",
+        detail: "Named in the proposed annexation area.",
+        at: marinAndSanMateo.start,
+        evidence: marinAndSanMateo.text,
+        oval: { cx: 81.8, cy: 82.4, rx: 10.7, ry: 9.7, rot: -22 },
+        label: { x: 81.8, y: 82.8, anchor: "middle" },
+      },
+      {
+        id: "san-mateo",
+        name: "Northern San Mateo County",
+        detail: "Named in the proposed annexation area.",
+        at: sanMateo.start,
+        evidence: sanMateo.text,
+        oval: { cx: 91.7, cy: 115.6, rx: 11.3, ry: 6.1, rot: -12 },
+        label: { x: 103.5, y: 116.1, anchor: "end" },
+      },
+      {
+        id: "alameda",
+        name: "Alameda County",
+        detail: "The proposal reached across the Bay into Alameda County.",
+        at: alameda.start,
+        evidence: alameda.text,
+        oval: { cx: 112, cy: 88.8, rx: 9.1, ry: 14.7, rot: -8 },
+        label: { x: 112.6, y: 86.3, anchor: "middle" },
+      },
     ],
-    cities: [
-      { name: "Oakland", at: eastBayCities.start, x: 500, y: 174 },
-      { name: "Piedmont", at: eastBayCities.start, x: 523, y: 205 },
-      { name: "Berkeley", at: eastBayCities.start, x: 493, y: 135 },
+    labels: [
+      { id: "san-francisco", text: "San Francisco", x: 98.2, y: 100.5, anchor: "end", at: 0 },
     ],
     outcomeAt: planDefeated.start,
     outcome: "The episode says the expansion plan was defeated.",
