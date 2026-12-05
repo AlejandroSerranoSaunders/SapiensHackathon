@@ -1196,5 +1196,119 @@
         "primary_chunk": "chunk-012"
       }
     ]
-  }
+  },
+  "toc": [
+    {
+      "id": "graft",
+      "title": "Part I — The graft trials",
+      "start_sec": 0.56,
+      "end_sec": 177.11,
+      "sections": [
+        {
+          "id": "extortion-ring",
+          "title": "A city run as an extortion ring",
+          "start_sec": 0.56,
+          "end_sec": 30.65,
+          "chunk_start": 0,
+          "chunk_end": 0
+        },
+        {
+          "id": "committee-of-fifty",
+          "title": "The Committee of Fifty and the graft trials",
+          "start_sec": 31.22,
+          "end_sec": 97.06,
+          "chunk_start": 1,
+          "chunk_end": 2
+        },
+        {
+          "id": "ruef-falls",
+          "title": "Ruef's fall",
+          "start_sec": 97.16,
+          "end_sec": 177.11,
+          "chunk_start": 3,
+          "chunk_end": 4
+        }
+      ]
+    },
+    {
+      "id": "rebuild",
+      "title": "Part II — Rebuilding a city with a culture",
+      "start_sec": 177.86,
+      "end_sec": 307.32,
+      "sections": [
+        {
+          "id": "offensive",
+          "title": "After the emergency: the city goes on the offensive",
+          "start_sec": 177.86,
+          "end_sec": 212.37,
+          "chunk_start": 5,
+          "chunk_end": 5
+        },
+        {
+          "id": "symphony",
+          "title": "Cultural resurrection: the Symphony",
+          "start_sec": 212.6,
+          "end_sec": 307.32,
+          "chunk_start": 6,
+          "chunk_end": 8
+        }
+      ]
+    },
+    {
+      "id": "annexation",
+      "title": "Part III — The annexation fight",
+      "start_sec": 307.84,
+      "end_sec": 482.14,
+      "sections": [
+        {
+          "id": "greater-san-francisco",
+          "title": "The Greater San Francisco Movement",
+          "start_sec": 307.84,
+          "end_sec": 414.24,
+          "chunk_start": 9,
+          "chunk_end": 11
+        },
+        {
+          "id": "oakland-wins",
+          "title": "Oakland kills it — and the pivot to a fair",
+          "start_sec": 414.5,
+          "end_sec": 482.14,
+          "chunk_start": 12,
+          "chunk_end": 13
+        }
+      ]
+    },
+    {
+      "id": "fair",
+      "title": "Part IV — The 1915 fair and the Marina",
+      "start_sec": 482.37,
+      "end_sec": 603.48,
+      "sections": [
+        {
+          "id": "ppie",
+          "title": "The Panama-Pacific International Exposition",
+          "start_sec": 482.37,
+          "end_sec": 547.16,
+          "chunk_start": 14,
+          "chunk_end": 15
+        },
+        {
+          "id": "staff-and-plaster",
+          "title": "Plaster, burlap and the Palace of Fine Arts",
+          "start_sec": 547.44,
+          "end_sec": 582.78,
+          "chunk_start": 16,
+          "chunk_end": 16
+        },
+        {
+          "id": "marina",
+          "title": "The fairgrounds become the Marina",
+          "start_sec": 583.01,
+          "end_sec": 603.48,
+          "chunk_start": 17,
+          "chunk_end": 17
+        }
+      ]
+    }
+  ]
 }

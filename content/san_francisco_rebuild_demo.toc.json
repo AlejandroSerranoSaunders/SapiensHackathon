@@ -1,0 +1,323 @@
+{
+  "schema_version": "1.0",
+  "episode_id": "san_francisco_rebuild_demo",
+  "parts": [
+    {
+      "id": "graft",
+      "index": 0,
+      "title": "Part I — The graft trials",
+      "summary": "A rebuilding city discovers that the men handing out the permits are running it as an extortion racket.",
+      "start_sec": 0.56,
+      "end_sec": 177.11,
+      "chunk_start": 0,
+      "chunk_end": 4,
+      "characters": [
+        "abe-ruef",
+        "james-phelan",
+        "rudolph-spreckels",
+        "fremont-older",
+        "francis-heney",
+        "edward-taylor"
+      ],
+      "images": [],
+      "maps": [],
+      "sections": [
+        {
+          "id": "extortion-ring",
+          "index": 0,
+          "title": "A city run as an extortion ring",
+          "summary": "Ruef's operation, and what it looked like against a city still in ruins.",
+          "start_sec": 0.56,
+          "end_sec": 30.65,
+          "chunk_start": 0,
+          "chunk_end": 0,
+          "chunk_ids": [
+            "chunk-000"
+          ],
+          "cue_range": [
+            0,
+            8
+          ],
+          "characters": [
+            "abe-ruef"
+          ],
+          "images": [],
+          "maps": []
+        },
+        {
+          "id": "committee-of-fifty",
+          "index": 1,
+          "title": "The Committee of Fifty and the graft trials",
+          "summary": "Prominent citizens fund a prosecution, and the trials become a public spectacle in 1907.",
+          "start_sec": 31.22,
+          "end_sec": 97.06,
+          "chunk_start": 1,
+          "chunk_end": 2,
+          "chunk_ids": [
+            "chunk-001",
+            "chunk-002"
+          ],
+          "cue_range": [
+            9,
+            27
+          ],
+          "characters": [
+            "james-phelan",
+            "rudolph-spreckels",
+            "fremont-older",
+            "francis-heney",
+            "edward-taylor"
+          ],
+          "images": [],
+          "maps": []
+        },
+        {
+          "id": "ruef-falls",
+          "index": 2,
+          "title": "Ruef's fall",
+          "summary": "The boss is convicted, disbarred and imprisoned, and the city's power structure resets.",
+          "start_sec": 97.16,
+          "end_sec": 177.11,
+          "chunk_start": 3,
+          "chunk_end": 4,
+          "chunk_ids": [
+            "chunk-003",
+            "chunk-004"
+          ],
+          "cue_range": [
+            28,
+            48
+          ],
+          "characters": [],
+          "images": [],
+          "maps": []
+        }
+      ]
+    },
+    {
+      "id": "rebuild",
+      "index": 1,
+      "title": "Part II — Rebuilding a city with a culture",
+      "summary": "With the emergencies contained, the city goes on the offensive: streets, a subway, and a symphony.",
+      "start_sec": 177.86,
+      "end_sec": 307.32,
+      "chunk_start": 5,
+      "chunk_end": 8,
+      "characters": [
+        "joseph-redding",
+        "henry-hadley"
+      ],
+      "images": [
+        "cort-theatre",
+        "sfs-1911"
+      ],
+      "maps": [],
+      "sections": [
+        {
+          "id": "offensive",
+          "index": 0,
+          "title": "After the emergency: the city goes on the offensive",
+          "summary": "A street grid, a beaten plague, a cleaned-out City Hall — and Burnham's plan for what comes next.",
+          "start_sec": 177.86,
+          "end_sec": 212.37,
+          "chunk_start": 5,
+          "chunk_end": 5,
+          "chunk_ids": [
+            "chunk-005"
+          ],
+          "cue_range": [
+            49,
+            60
+          ],
+          "characters": [],
+          "images": [],
+          "maps": []
+        },
+        {
+          "id": "symphony",
+          "index": 1,
+          "title": "Cultural resurrection: the Symphony",
+          "summary": "The Cort Theatre, Joseph Redding, Henry Kimball Hadley and the first concert of the San Francisco Symphony.",
+          "start_sec": 212.6,
+          "end_sec": 307.32,
+          "chunk_start": 6,
+          "chunk_end": 8,
+          "chunk_ids": [
+            "chunk-006",
+            "chunk-007",
+            "chunk-008"
+          ],
+          "cue_range": [
+            61,
+            93
+          ],
+          "characters": [
+            "joseph-redding",
+            "henry-hadley"
+          ],
+          "images": [
+            "cort-theatre",
+            "sfs-1911"
+          ],
+          "maps": []
+        }
+      ]
+    },
+    {
+      "id": "annexation",
+      "index": 2,
+      "title": "Part III — The annexation fight",
+      "summary": "A recovering city tries to absorb Oakland, Berkeley and southern Marin — and loses.",
+      "start_sec": 307.84,
+      "end_sec": 482.14,
+      "chunk_start": 9,
+      "chunk_end": 13,
+      "characters": [],
+      "images": [
+        "tower-of-jewels"
+      ],
+      "maps": [
+        "greater-san-francisco-annexation-map,-1912",
+        "panama-pacific-international-exposition-ground-plan,-1915"
+      ],
+      "sections": [
+        {
+          "id": "greater-san-francisco",
+          "index": 0,
+          "title": "The Greater San Francisco Movement",
+          "summary": "The 1912 push to annex southern Marin, northern San Mateo and a large part of Alameda County.",
+          "start_sec": 307.84,
+          "end_sec": 414.24,
+          "chunk_start": 9,
+          "chunk_end": 11,
+          "chunk_ids": [
+            "chunk-009",
+            "chunk-010",
+            "chunk-011"
+          ],
+          "cue_range": [
+            94,
+            120
+          ],
+          "characters": [],
+          "images": [],
+          "maps": [
+            "greater-san-francisco-annexation-map,-1912"
+          ]
+        },
+        {
+          "id": "oakland-wins",
+          "index": 1,
+          "title": "Oakland kills it — and the pivot to a fair",
+          "summary": "The land grab fails, the attempts continue through 1928, and the ambition finds another outlet.",
+          "start_sec": 414.5,
+          "end_sec": 482.14,
+          "chunk_start": 12,
+          "chunk_end": 13,
+          "chunk_ids": [
+            "chunk-012",
+            "chunk-013"
+          ],
+          "cue_range": [
+            121,
+            141
+          ],
+          "characters": [],
+          "images": [
+            "tower-of-jewels"
+          ],
+          "maps": [
+            "panama-pacific-international-exposition-ground-plan,-1915"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fair",
+      "index": 3,
+      "title": "Part IV — The 1915 fair and the Marina",
+      "summary": "The Panama-Pacific International Exposition as the city's victory lap, and the neighbourhood it left behind.",
+      "start_sec": 482.37,
+      "end_sec": 603.48,
+      "chunk_start": 14,
+      "chunk_end": 17,
+      "characters": [],
+      "images": [
+        "palace-of-fine-arts-1915",
+        "marina-1989"
+      ],
+      "maps": [],
+      "sections": [
+        {
+          "id": "ppie",
+          "index": 0,
+          "title": "The Panama-Pacific International Exposition",
+          "summary": "Officially a celebration of the canal; in practice a forced tour of a rebuilt San Francisco.",
+          "start_sec": 482.37,
+          "end_sec": 547.16,
+          "chunk_start": 14,
+          "chunk_end": 15,
+          "chunk_ids": [
+            "chunk-014",
+            "chunk-015"
+          ],
+          "cue_range": [
+            142,
+            159
+          ],
+          "characters": [],
+          "images": [],
+          "maps": []
+        },
+        {
+          "id": "staff-and-plaster",
+          "index": 1,
+          "title": "Plaster, burlap and the Palace of Fine Arts",
+          "summary": "The fair was built in temporary 'staff' and almost entirely demolished — with one exception.",
+          "start_sec": 547.44,
+          "end_sec": 582.78,
+          "chunk_start": 16,
+          "chunk_end": 16,
+          "chunk_ids": [
+            "chunk-016"
+          ],
+          "cue_range": [
+            160,
+            171
+          ],
+          "characters": [],
+          "images": [
+            "palace-of-fine-arts-1915"
+          ],
+          "maps": []
+        },
+        {
+          "id": "marina",
+          "index": 2,
+          "title": "The fairgrounds become the Marina",
+          "summary": "Fill, debris and fairgrounds redeveloped into a new residential district.",
+          "start_sec": 583.01,
+          "end_sec": 603.48,
+          "chunk_start": 17,
+          "chunk_end": 17,
+          "chunk_ids": [
+            "chunk-017"
+          ],
+          "cue_range": [
+            172,
+            178
+          ],
+          "characters": [],
+          "images": [
+            "marina-1989"
+          ],
+          "maps": []
+        }
+      ]
+    }
+  ],
+  "part_count": 4,
+  "section_count": 10,
+  "chunk_count": 18,
+  "duration_sec": 603.9
+}
