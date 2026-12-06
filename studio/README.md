@@ -4,7 +4,7 @@ Local review/edit view for podcast↔content mappings.
 
 ```sh
 # from the repo root
-python3 scripts/serve.sh
+sh scripts/serve.sh
 # http://127.0.0.1:8000/studio/
 ```
 

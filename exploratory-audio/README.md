@@ -14,7 +14,7 @@ story thread:
 From the repo root:
 
 ```sh
-python3 scripts/serve.sh
+sh scripts/serve.sh
 ```
 
 - Listening demo: <http://127.0.0.1:8000/exploratory-audio/episode.html>
