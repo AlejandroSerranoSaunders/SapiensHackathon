@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Stillpoint — Audio Companion",
+  title: "Visipod — Audio Companion",
   description: "A listening space for bringing audio stories into view.",
 };
 

@@ -18,7 +18,7 @@ function plainText(value: string | undefined): string {
 }
 
 /** Find a directly displayable, attributed image in Wikimedia Commons. */
-export async function findCommonsImage(query: string): Promise<VisualImage | null> {
+export async function findCommonsImage(query: string, signal = AbortSignal.timeout(12_000)): Promise<VisualImage | null> {
   const url = new URL("https://commons.wikimedia.org/w/api.php");
   url.search = new URLSearchParams({
     action: "query",
@@ -35,7 +35,7 @@ export async function findCommonsImage(query: string): Promise<VisualImage | nul
 
   const response = await fetch(url, {
     headers: { "User-Agent": "StillpointPodcastVisuals/1.0 (Wikimedia Commons image search)" },
-    signal: AbortSignal.timeout(12_000),
+    signal,
     next: { revalidate: 86_400 },
   });
   if (!response.ok) throw new Error(`Wikimedia Commons search failed (${response.status}).`);

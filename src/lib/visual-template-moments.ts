@@ -350,12 +350,16 @@ export function getActiveVisualMoment(moments: VisualMoment[], time: number): Vi
   return moments.find((moment) => time >= getVisualPlaybackStart(moment) && time < moment.end) ?? null;
 }
 
-/** Keep the canvas populated between timestamped visuals without changing their ranges. */
+/** Bridge small timing gaps without carrying unrelated visuals across the episode. */
 export function getVisualOutsideRange(orderedMoments: VisualMoment[], time: number): VisualMoment | null {
-  let visible = orderedMoments[0] ?? null;
+  let previous: VisualMoment | null = null;
   for (const moment of orderedMoments) {
-    if (getVisualPlaybackStart(moment) > time) break;
-    visible = moment;
+    const start = getVisualPlaybackStart(moment);
+    if (start > time) {
+      if (previous && time - previous.end <= 2) return previous;
+      return start - time <= 2 ? moment : null;
+    }
+    if (!previous || moment.end > previous.end) previous = moment;
   }
-  return visible;
+  return previous && time - previous.end <= 2 ? previous : null;
 }

@@ -60,14 +60,17 @@ export default function Home() {
     [authoredVisualMoments, aiMoments],
   );
   const episodeVisual = useMemo(
-    () => authoredVisualMoments.find((moment) => moment.templateId !== "generated-visual" && time >= moment.start && time < moment.end)
+    () => aiMoments.find((moment) => moment.data.type === "archival-photo" && moment.data.image &&
+      time >= getVisualPlaybackStart(moment) && time < moment.end)
+      ?? authoredVisualMoments.find((moment) => moment.templateId !== "generated-visual" && time >= moment.start && time < moment.end)
       ?? getActiveVisualMoment(aiMoments, time)
       ?? getActiveVisualMoment(visualMoments, time),
     [authoredVisualMoments, aiMoments, visualMoments, time],
   );
   const explorationVisual = explorationPath.at(-1);
   const contextualVisual = explorationVisual ?? episodeVisual;
-  const fallbackVisual = contextualVisual ? null : getVisualOutsideRange(visualMoments, time);
+  const fallbackVisual = contextualVisual ? null
+    : getVisualOutsideRange(visualMoments, time) ?? (time === 0 ? aiMoments[0] ?? null : null);
   const activeVisual = visualLoading ? null : contextualVisual ?? fallbackVisual;
   const previewStart = fallbackVisual ? getVisualPlaybackStart(fallbackVisual) : null;
   const visualTimingLabel = previewStart === null
@@ -238,8 +241,8 @@ export default function Home() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ title, cues: transcriptCues }),
       });
-      const result = await response.json() as { moments?: GeneratedVisualMoment[]; error?: string; requestId?: string };
-      uploadDebug("Visual preparation response", { status: response.status, ok: response.ok, requestId: result.requestId, durationMs: Date.now() - startedAt, momentCount: result.moments?.length, error: result.error });
+      const result = await response.json() as { moments?: GeneratedVisualMoment[]; photoCount?: number; photoTarget?: number; error?: string; requestId?: string };
+      uploadDebug("Visual preparation response", { status: response.status, ok: response.ok, requestId: result.requestId, durationMs: Date.now() - startedAt, momentCount: result.moments?.length, photoCount: result.photoCount, photoTarget: result.photoTarget, error: result.error });
       if (!response.ok) {
         const message = result.error || "Visual preparation failed. Try again.";
         const reference = result.requestId && !message.includes(result.requestId) ? ` Reference ID: ${result.requestId}.` : "";
@@ -248,7 +251,12 @@ export default function Home() {
       if (version !== requestVersion.current) return;
       if (!result.moments?.length) throw new Error("No visuals were generated. Try preparing visuals again.");
       setAiMoments(result.moments);
-      setVisualStatus(`${result.moments.length} ${result.moments.length === 1 ? "visual" : "visuals"} will appear at the matching points in the episode.`);
+      const photoStatus = typeof result.photoCount === "number" && typeof result.photoTarget === "number"
+        ? result.photoCount < result.photoTarget
+          ? ` Found ${result.photoCount} of ${result.photoTarget} planned archival photos.`
+          : ` Includes ${result.photoCount} archival ${result.photoCount === 1 ? "photo" : "photos"}.`
+        : "";
+      setVisualStatus(`${result.moments.length} ${result.moments.length === 1 ? "visual" : "visuals"} will appear at the matching points in the episode.${photoStatus}`);
       setShowVisualToast(true);
     } catch (cause) {
       if (version !== requestVersion.current) return;
@@ -465,8 +473,8 @@ export default function Home() {
   return (
     <main className="site-shell">
       <header className="topbar">
-        <a className="brand" href="#home" onClick={(event) => { event.preventDefault(); editEpisode(); }} aria-label="Stillpoint home">
-          <span className="brand-mark" aria-hidden="true">◖</span><span>stillpoint</span>
+        <a className="brand" href="#home" onClick={(event) => { event.preventDefault(); editEpisode(); }} aria-label="Visipod home">
+          <span className="brand-mark" aria-hidden="true">◖</span><span>Visipod</span>
         </a>
         <div className="topbar-meta"><span className="eyebrow">A listening room</span><span className="topbar-divider" /> <span>Private by design</span></div>
         {view === "player" && <button className="text-button" type="button" onClick={editEpisode}>← Edit episode</button>}
@@ -545,7 +553,7 @@ export default function Home() {
                   <div className="placeholder-symbol" aria-hidden="true"><span /><span /><span /></div>
                   <span className="eyebrow">{visualLoading ? "Preparing visuals" : "A little space to think"}</span>
                   <h2>{visualLoading ? <>Finding the<br /><em>visual moments.</em></> : <>Listen for what<br /><em>comes into focus.</em></>}</h2>
-                  <p>{visualLoading ? "You can listen while visuals are being prepared." : cues.length ? "Visuals appear at their matching points in the episode." : visualStatus || "Add a timestamped transcript to prepare synchronized visual moments."}</p>
+                  <p>{visualLoading ? "You can listen while visuals are being prepared." : cues.length ? "No visual is scheduled for this passage." : visualStatus || "Add a timestamped transcript to prepare synchronized visual moments."}</p>
                   {!cues.length && audio && <div className="canvas-transcription-action">
                     <p>{aiConfiguration === "missing" ? AI_SETUP_MESSAGE : aiConfiguration === "checking" ? "Checking AI setup…" : aiConfiguration === "unavailable" ? "Could not check AI setup. Refresh the page and try again." : "To create synchronized visuals, this action sends the MP3 to OpenAI for timestamped transcription."}</p>
                     <button className="secondary-button" type="button" disabled={transcriptionLoading || aiConfiguration !== "ready"} onClick={() => void transcribeForVisuals()}>{transcriptionLoading ? "Transcribing episode…" : "Transcribe MP3 & prepare visuals"}</button>

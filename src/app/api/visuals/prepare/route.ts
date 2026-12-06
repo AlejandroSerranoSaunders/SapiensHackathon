@@ -35,13 +35,15 @@ export async function POST(request: Request) {
     model: process.env.OPENAI_MODEL || "gpt-6-luna",
   });
   try {
-    const moments = await prepareVisualSequence(title, cues, requestId);
+    const result = await prepareVisualSequence(title, cues, requestId);
     console.info("[visuals:prepare] completed", {
       requestId,
-      momentCount: moments.length,
+      momentCount: result.moments.length,
+      photoCount: result.photoCount,
+      photoTarget: result.photoTarget,
       durationMs: Date.now() - startedAt,
     });
-    return Response.json({ moments, requestId }, { headers: { "x-request-id": requestId } });
+    return Response.json({ ...result, requestId }, { headers: { "x-request-id": requestId } });
   } catch (error) {
     const message = error instanceof Error ? error.message : "Visual preparation failed. Try again.";
     console.error("[visuals:prepare] failed", {
